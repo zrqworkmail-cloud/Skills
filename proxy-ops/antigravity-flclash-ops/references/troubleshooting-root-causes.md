@@ -1,0 +1,93 @@
+# FlClash / Mihomo 排障根因手册（症状 → 根因 → 修法）
+
+本手册按「症状 → 根因 → 修法」整理 Windows 11 + WSL2（Mirrored 模式）+ FlClash（Mihomo Meta）在 AI 研发工作流中反复验证过的典型故障。
+
+---
+
+## 1. WSL2 下 `--noproxy '*'`（TUN）访问 HTTPS 超时，但 HTTP/80 与 `7890` 代理正常
+
+- **症状**：在 WSL2 内执行 `curl --noproxy '*' http://example.com`（80 端口）几十毫秒返回，但访问任意 HTTPS 站点（包括国内网站）报 `rc=28`（TLS 握手超时）；同时显式走 `-x http://127.0.0.1:7890` 正常。
+- **根因**：Mihomo TUN 虚拟网卡默认 `mtu: 9000`（镜像同步到 WSL2 虚拟网卡），大于宿主机物理网卡的 `mtu: 1500`；大尺寸 TLS ClientHello/ServerHello 分片包在物理链路上被丢弃（PMTU 黑洞）。
+- **修法**：在覆写脚本与 `config.yaml` 的 `tun` 段显式固定 `mtu: 1500`、`stack: "mixed"`、`strict-route: false`，通过 `PUT /configs?force=true` 热重载。
+
+---
+
+## 2. Antigravity SSE 对话中途断流，日志成批出现 `: EOF` 与 `127.0.0.1:7890: connection reset by peer`
+
+- **症状**：普通网页短请求偶发正常，但 `streamGenerateContent?alt=sse` 长连接频繁在半途中断，日志出现 `EOF` 或本地代理端口 `connection reset by peer`。
+- **根因**：出口组全部或主要使用基于 UDP 的 `hysteria2` 节点；在校园网或严格防火墙环境下，UDP 会话表/QoS 周期性丢包导致上游隧道中断，Mihomo 向上游/本地复位 `7890` TCP 连接。
+- **修法**：
+  1. AI 长连接策略组设置 `exclude-type: "hysteria2"`，优先使用 TCP 系协议节点（VLESS / AnyTLS / VMess）；
+  2. 显式开启 `keep-alive-idle: 15`、`keep-alive-interval: 15`（或 `30`）、`disable-keep-alive: false`、`tcp-concurrent: true`。
+
+---
+
+## 3. ChatGPT 登录无限循环或验证失败（Turnstile 失败 / `400` / `451`）
+
+- **症状**：浏览器登录 ChatGPT 卡在人机验证或反复跳转；部分节点访问无 Cookie 端点返回 `451 {"message":"no_biscuit_no_service"}`。
+- **根因**：
+  1. **双出口 IP 分裂**：`chatgpt.com` 命中 AI 代理组，而 `challenges.cloudflare.com`、`turnstile.com`、`openaiapi-site.azureedge.net` 落入另一策略组，导致验证 Token 绑定 IP 与登录 IP 不一致；
+  2. **IPv6 逐连接轮转**：部分机房节点每次连接随机更换 `/128` IPv6，同时 Turnstile 走 IPv4；
+  3. **接口语义误判**：无 Cookie 请求 `chatgpt.com/backend-api/ps/plugins/featured` 返回 `451` 属未鉴权响应，需与 `auth.openai.com/log-in`（`200`）和 `wham/usage`（`401`）交叉区分。
+- **修法**：
+  1. 将 `openai.com`、`chatgpt.com`、`oaistatic.com`、`oaiusercontent.com`、`auth0.com`、`openaiapi-site.azureedge.net`、`challenges.cloudflare.com`、`turnstile.com` 打包进同一独立 AI 组；
+  2. 设置 `ipv6: false`，剔除存在 IPv6 轮转或非解锁机房节点；
+  3. 用 `https://chatgpt.com/cdn-cgi/trace` 与 `https://challenges.cloudflare.com/cdn-cgi/trace` 验证两者 `ip=` 与 `loc=` 完全一致。
+
+---
+
+## 4. `HTTP 400 FAILED_PRECONDITION: User location is not supported for the API use`
+
+- **症状**：原本正常的账号突然报 `400 FAILED_PRECONDITION`，且监控显示无 `EOF` / `connection reset` / `TLS timeout`。
+- **根因**：AI 策略组把「支持解锁的节点」和「普通数据中心节点」混在同一个自动池里；主节点波动切到普通机房 IP 后，被 Google API 网关按 IP 地理/机房信誉拦截。
+- **修法**：通过被动监控核对报错前后的节点切换记录，将普通机房节点与合规稳定出口分组隔离；生产/企业场景可优先考虑基于 GCP 项目与计费区域鉴权的 Vertex AI。
+
+---
+
+## 5. 故障转移组超时不切走，或缩短周期后频繁更换 IP
+
+- **症状**：节点超时卡住 10–15 分钟才切；如果把 `type: fallback` 的 `interval` 缩短到 180s，又出现主节点时好时坏导致 IP 反复来回跳动。
+- **根因**：
+  1. Mihomo 不会因单个业务请求超时立刻切节点，需等待 `interval` 定时测速失败；原配置 `interval: 900`（15 分钟）过长；
+  2. **`type: fallback` 具有严格优先级自动回切特性**——排第 1 的节点只要短暂恢复，内核就会立刻切回去，形成“乒乓震荡”换 IP；
+  3. 若同组混入跨国节点，故障时会悄悄漂移到其他国家。
+- **修法**：将所有故障转移组统一改为**粘性测速组**，并严格按单国家/单区域隔离成员：
+  ```yaml
+  type: url-test
+  interval: 240
+  tolerance: 5000
+  timeout: 3000
+  max-failed-times: 2
+  lazy: true
+  ```
+  当前活节点只要未真挂，即便其他节点恢复或延迟差在 `5000ms` 内也绝不回切换 IP。
+
+---
+
+## 6. 国内 `.com` 新网站（如豆包）误走海外节点被阻断（`SSL_ERROR_SYSCALL`）
+
+- **症状**：部分未写入机场老规则的国内 `.com` 网站在 TLS 握手阶段直接断开（`rc=35 SSL_ERROR_SYSCALL`），即使规则末尾有 `GEOIP,CN,DIRECT` 也没拦住。
+- **根因**：`dns.nameserver` 默认全指向海外 DoH（`dns.google` / `cloudflare-dns.com`），而 `nameserver-policy` 只覆盖了 `+.cn`。海外 DoH 将国内大站解析成了海外 CDN IP，导致 `GEOIP,CN,DIRECT` 判定不命中，直接落入 `MATCH` 走海外代理。
+- **修法**：启用 Mihomo 内置 `GEOSITE.dat`：
+  1. `dns.nameserver-policy` 增加 `"geosite:cn": ["https://doh.pub/dns-query"]`；
+  2. 规则列表在 `GEOIP,CN,DIRECT` 之前插入 `GEOSITE,cn,DIRECT`。
+
+---
+
+## 7. 已命中 `DIRECT` 的国内网站仍报 `SSL_ERROR_SYSCALL` / `502`（DNS 返回 `0.0.0.0`）
+
+- **症状**：域名已命中 `DOMAIN-SUFFIX,cn,DIRECT`，但请求仍失败；查询 Mihomo `/dns/query` 发现 A 记录返回 `0.0.0.0`。
+- **根因**：`direct-nameserver` 或 `nameserver-policy` 中并发配置了阿里 DoH（`https://dns.alidns.com/dns-query`）与腾讯 DoH（`https://doh.pub/dns-query`）；阿里 DNS 对特定域名返回黑洞地址 `0.0.0.0` 且响应更快抢答成功。
+- **修法**：将 `direct-nameserver`、`proxy-server-nameserver` 及国内 `nameserver-policy` 切换为单一腾讯 DoH `["https://doh.pub/dns-query"]`，`default-nameserver` 将 `119.29.29.29` 置于首位。
+
+---
+
+## 8. 频繁重启代理客户端导致伴生桌面监控工具断连 & 冷重启配置漂移
+
+- **症状**：每次改配置重启 FlClash 时，依赖本地 `127.0.0.1:9090` 控制器的伴生工具短暂失联；电脑重启后 `find-process-mode` 或 `tun.mtu` 偶发回退。
+- **根因**：
+  1. 直接强杀/重启客户端会中断控制器连接并丢失瞬时状态；
+  2. FlClash GUI 偏好文件 `shared_preferences.json` 中的 `patchClashConfig` 可能在冷启动时覆盖脚本设置。
+- **修法**：
+  1. 完整保留原 `config.secret`，改用 `PUT http://127.0.0.1:9090/configs?force=true` 热重载实现**零重启生效**；
+  2. 电脑或客户端自然冷重启后，通过被动监控核对 `tun_mtu` 与 `find_process_mode`，必要时跑一次热重载同步即可。
