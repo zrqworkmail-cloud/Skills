@@ -27,7 +27,12 @@ Always separate failures into four distinct layers before changing any routing r
 ## Standard Operating Procedures
 
 - **Domestic sites misrouted or blocked**: Query Mihomo `/dns/query?name=<domain>&type=A`. Enable `geosite:cn` in `dns.nameserver-policy` and insert `GEOSITE,cn,DIRECT` immediately before `GEOIP,CN,DIRECT`. If a domestic DoH provider (e.g. AliDNS) returns `0.0.0.0` for specific domains, switch `direct-nameserver` and domestic policy DoH to Tencent DNSPod (`https://doh.pub/dns-query`).
-- **Sticky selection without IP flapping**: Do **not** use `type: fallback` with short intervals for AI/login traffic—`fallback` automatically failbacks to the #1 node whenever it briefly recovers, causing IP ping-pong. Use **sticky `type: url-test`** (`tolerance: 5000`, `interval: 240`, `timeout: 3000`, `max-failed-times: 2`, `lazy: true`) and keep regional pools strictly single-country.
+- **Sticky selection without IP flapping**: Do **not** use `type: fallback` with short intervals for AI/login traffic—`fallback` automatically failbacks to the #1 node whenever it briefly recovers, causing IP ping-pong. Convert **all** failover groups (native + regional + AI) to **sticky `type: url-test`** (`tolerance: 5000`, `interval: 240`, `timeout: 3000`, `max-failed-times: 2`, `lazy: true`) and keep regional pools strictly single-country.
+- **Per-subscription measured-country & 3-in-1 AI grouping**: Never trust airport node names or `gemini.google.com/app`-only tags (nodes named Japan may exit in Singapore, temporary nodes may exit in India, and web-only Gemini unlock does not guarantee `daily-cloudcode-pa.googleapis.com` Antigravity support). Run `scripts/probe_3in1.py` in an isolated temporary Mihomo core to measure actual Cloudflare `loc=` plus ChatGPT + Gemini API + Antigravity reachability, then generate per-subscription groups:
+  - `<subName> · AI全通（ChatGPT+Gemini+Antigravity）` (sticky `url-test`, TCP/unlock nodes prioritized)
+  - `<subName> · AI全通 · <Country>` (single-country 3-in-1 AI sticky groups)
+  - `<subName> · AI全通（手动）` (manual selector)
+  - `<subName> · 按国家分组` + `<subName> · <Country>故障转移` (strict single-country sticky groups)
 - **Cold-restart drift check**: GUI preferences (`shared_preferences.json`) may reset `find-process-mode` or `tun.mtu` after a cold OS/client restart. Verify with `scripts/monitor_net.py --once` and resync via `scripts/hot_reload.py` when needed.
 - **Passive 7-day monitoring**: Schedule `scripts/monitor_net.py --once` every 30 minutes via cron (`*/30 * * * *`) with daily log rotation and 7-day retention (`chmod 600`). Monitor only—never auto-mutate configs.
 - **Cross-agent shared knowledge base**: Schedule `scripts/sync_codex_history.py` via cron (`15 */2 * * *`) to mirror Codex sessions/summaries read-only with secret redaction, full-UUID filenames, and `newline=""` idempotent diff writes.
@@ -37,6 +42,7 @@ Always separate failures into four distinct layers before changing any routing r
 Load only what the current task requires:
 - [Troubleshooting Root Causes (症状 → 根因 → 修法)](references/troubleshooting-root-causes.md)
 - [Cross-Agent Shared Knowledge Base Architecture](references/shared-knowledge-sync.md)
+- `scripts/probe_3in1.py`: Isolated multi-subscription prober for real egress country + 3-in-1 AI (ChatGPT + Gemini + Antigravity).
 - `scripts/monitor_net.py`: Read-only passive monitor (Mihomo runtime, node switches, SSE anomalies, 7-day log rotation).
 - `scripts/hot_reload.py`: Syntax validation + `PUT /configs?force=true` zero-restart hot-reload with auto-rollback.
 - `scripts/sync_codex_history.py`: Read-only, idempotent, secret-redacting Codex history sync.
