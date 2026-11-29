@@ -91,3 +91,16 @@
 - **修法**：
   1. 完整保留原 `config.secret`，改用 `PUT http://127.0.0.1:9090/configs?force=true` 热重载实现**零重启生效**；
   2. 电脑或客户端自然冷重启后，通过被动监控核对 `tun_mtu` 与 `find_process_mode`，必要时跑一次热重载同步即可。
+
+---
+
+## 9. 节点标注了「Gemini 可用」，但连接后无法使用 Antigravity（或实际出口国家与名称不符）
+
+- **症状**：部分带有 `Gemini` 标签的节点能打开 `gemini.google.com/app`，但 Antigravity 仍报 `400 FAILED_PRECONDITION` 或长连接断流；另有一些名称标注为“日本”或“临时节点”的节点，实际出口 IP 位于新加坡或印度。
+- **根因**：
+  1. `gemini.google.com/app`（消费级网页端）与 `daily-cloudcode-pa.googleapis.com`（Antigravity / Cloud Code Assist 后端 API）域名与风控策略不同，很多节点只解锁了网页端；
+  2. 静态名单不会随上游 IP 信誉变化自动失效，且机场节点名称经常与实际落地国家不符。
+- **修法**：
+  1. 用 `scripts/probe_3in1.py` 在隔离临时内核中并发实测每个订阅所有节点的真实 `loc=`、ChatGPT（`auth.openai.com` + `wham/usage 401`）、Gemini（`app 200` + `generativelanguage` 非地区错误）与 Antigravity（`daily-cloudcode-pa 404` + `antigravity.google 200`）；
+  2. 按实测国家严格单国分组，并为每个订阅单独生成「AI全通（ChatGPT+Gemini+Antigravity）」及分国家 AI 全通粘性组（TCP / 专用解锁节点优先）；
+  3. 注意：FlClash 单订阅覆写模式一次只展示当前激活配置；如需同屏同时使用多订阅，应将其他订阅以 `proxy-providers` 聚合接入。

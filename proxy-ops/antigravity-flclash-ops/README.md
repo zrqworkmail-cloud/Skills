@@ -19,6 +19,7 @@ cp -r proxy-ops/antigravity-flclash-ops "$AGENT_USER_SKILLS_DIR/antigravity-flcl
 | `FLCLASH_DIR` | 自动探测或当前工作目录 | FlClash 配置目录（含 `config.yaml`、`scripts/`） |
 | `FLCLASH_WIN_CONFIG_PATH` | 由 `FLCLASH_DIR` 自动推导 | 传给 Mihomo `PUT /configs?force=true` 的 Windows 路径 |
 | `FLCLASH_OPS_DIR` | `~/.local/share/flclash-ops` | 独立持久化运维目录（存放 `logs/`、`backups/`，避免依赖临时 scratch 目录） |
+| `MIHOMO_PROBE_BIN` | 自动探测 `PATH` 中 `mihomo` | `scripts/probe_3in1.py` 使用的隔离探测内核二进制路径（不干扰线上 FlClash） |
 | `ANTIGRAVITY_LOG` | 空（跳过日志扫描） | Antigravity `language_server.log` 路径（用于统计真实 SSE 与网络异常） |
 | `CODEX_HOMES` | `~/.codex` | 逗号分隔的 `name=path` 列表，用于只读同步多个 Codex 主目录 |
 | `AGENT_KNOWLEDGE_DIR` | `~/agent-knowledge` | 跨 Agent 只读共享知识库根目录 |
