@@ -12,6 +12,8 @@ Environment variables:
   MIHOMO_PROBE_BIN Path to standalone mihomo / mihomo-probe binary (or in PATH)
   FLCLASH_OPS_DIR  Persistent ops directory for output JSON (default: ~/.local/share/flclash-ops)
   PROBE_WORKERS    Concurrent probe threads (default: 24)
+  PROBE_INTERFACE  Optional physical NIC name (e.g. "以太网" / "eth0") to bypass active TUN
+  PROBE_CITY       Set to "1" to also query real exit city via ipinfo.io for unlocked nodes
 """
 
 from __future__ import annotations
@@ -30,6 +32,7 @@ from pathlib import Path
 import yaml
 
 UNSUPPORTED_LOCS = {"CN", "HK", "MO", "RU", "BY", "IR", "KP", "SY", "CU", "VE", ""}
+UNSUPPORTED_GEM_REGIONS = {"CHN", "HKG", "MAC", "RUS", "BLR", "IRN", "PRK", "SYR", "CUB", ""}
 INFO_RE = re.compile(r"剩余流量|套餐到期|官网|电报|防失联|最新修改|节点全红|过期|重置|距离|邀请|教程|traffic|expire", re.I)
 
 
@@ -91,8 +94,34 @@ def probe_one(item: tuple[str, str, str, dict, int]) -> dict:
         res["detail"]["skip"] = f"unsupported_loc:{loc}"
         return res
 
-    # 2. Gemini Web + Gemini API region check (must not return FAILED_PRECONDITION)
-    c_gem, _, _ = curl_req(port, "https://gemini.google.com/app", timeout=6)
+    # 2. True Gemini Web unlock ("45631641":true + supported 3-letter region + no abuse/429) + Gemini API region check
+    p_gem = subprocess.run(
+        [
+            "curl", "-sS", "-L", "-m", "10", "-x", f"http://127.0.0.1:{port}",
+            "-A", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "-w", "\n__M__%{http_code}|%{url_effective}|%{size_download}",
+            "https://gemini.google.com/",
+        ],
+        capture_output=True, text=True,
+    )
+    g_body, _, g_meta = p_gem.stdout.rpartition("\n__M__")
+    g_parts = g_meta.strip().split("|")
+    c_gem = int(g_parts[0]) if g_parts and g_parts[0].isdigit() else 0
+    g_url = g_parts[1] if len(g_parts) > 1 else ""
+    g_sz = int(g_parts[2]) if len(g_parts) > 2 and g_parts[2].isdigit() else 0
+    m_flag = re.search(r'45631641\\?"\s*:\s*(true|false)', g_body)
+    gem_flag = m_flag.group(1) if m_flag else "missing"
+    m_reg = re.search(r',2,1,200,"([A-Z]{2,3})"', g_body)
+    gem_reg = m_reg.group(1) if m_reg else ""
+    gem_web_ok = (
+        c_gem == 200
+        and g_sz > 200000
+        and gem_flag == "true"
+        and gem_reg not in UNSUPPORTED_GEM_REGIONS
+        and "google_abuse" not in g_url
+        and "sorry/index" not in g_url
+        and "/faq" not in g_url
+    )
     c_gl, _, b_gl = curl_req(
         port,
         "https://generativelanguage.googleapis.com/v1beta/models?key=AIzaSyDummyKeyForRegionCheckOnly12345",
@@ -105,8 +134,19 @@ def probe_one(item: tuple[str, str, str, dict, int]) -> dict:
         and "User location is not supported" not in b_gl
         and "FAILED_PRECONDITION" not in b_gl
     )
-    res["gemini"] = c_gem == 200 and gl_ok
-    res["detail"]["gem"] = f"app={c_gem},gl={c_gl}/{'ok' if gl_ok else 'no'}"
+    res["gemini"] = gem_web_ok and gl_ok
+    res["gemini_region"] = gem_reg
+    res["gemini_flag"] = gem_flag
+    res["detail"]["gem"] = f"web={c_gem}/{gem_flag}/{gem_reg or '?'},gl={c_gl}/{'ok' if gl_ok else 'no'}"
+    if gem_web_ok and os.environ.get("PROBE_CITY") == "1":
+        c_ip, _, b_ip = curl_req(port, "https://ipinfo.io/json", timeout=6, include_body=True)
+        if c_ip == 200 and b_ip.startswith("{"):
+            try:
+                j_ip = json.loads(b_ip)
+                res["city"] = j_ip.get("city", "")
+                res["region_name"] = j_ip.get("region", "")
+            except Exception:
+                pass
 
     # 3. ChatGPT login + API reachability (401 Unauthorized proves past WAF & geo check)
     c_oai, _, _ = curl_req(port, "https://auth.openai.com/log-in", timeout=6)

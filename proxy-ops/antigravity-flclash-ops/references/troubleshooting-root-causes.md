@@ -104,3 +104,38 @@
   1. 用 `scripts/probe_3in1.py` 在隔离临时内核中并发实测每个订阅所有节点的真实 `loc=`、ChatGPT（`auth.openai.com` + `wham/usage 401`）、Gemini（`app 200` + `generativelanguage` 非地区错误）与 Antigravity（`daily-cloudcode-pa 404` + `antigravity.google 200`）；
   2. 按实测国家严格单国分组，并为每个订阅单独生成「AI全通（ChatGPT+Gemini+Antigravity）」及分国家 AI 全通粘性组（TCP / 专用解锁节点优先）；
   3. 注意：FlClash 单订阅覆写模式一次只展示当前激活配置；如需同屏同时使用多订阅，应将其他订阅以 `proxy-providers` 聚合接入。
+
+---
+
+## 10. Clash Verge Rev 规则模式下 Antigravity 无法联网，但全局模式正常
+
+- **症状**：切换为「全局模式」时 Antigravity 对话和登录均正常；切回「规则模式」后无法连接或报 TLS/超时错误。
+- **根因**：
+  1. 订阅自带的明文 UDP DNS 覆盖了客户端 DoH，导致海外域名在规则模式下被污染或走错链路；
+  2. 订阅规则缺少 `antigravity.google` / `daily-cloudcode-pa.googleapis.com` / `googleapis.com` 等显式代理规则，或夹带了 `safebrowsing.googleapis.com,DIRECT`；
+  3. 缺少 `GEOSITE,cn,DIRECT` 导致国内/海外分流边界混乱。
+- **修法**：在 Clash Verge Rev 的全局扩展脚本（`profiles/Script.js`）中强制写入 `ENFORCED_DNS`（`doh.pub` + `geosite:cn` + Google/Cloudflare DoH），前置显式 Google/Antigravity/OpenAI/Turnstile 代理规则与常用直连规则，剥离 `safebrowsing.googleapis.com,DIRECT`，并在 `GEOIP,CN,DIRECT` 前插入 `GEOSITE,cn,DIRECT`。
+
+---
+
+## 11. `gemini.google.com/app` 返回 `HTTP 200`，但浏览器打开仍无法使用 Gemini（或临时探测全超时）
+
+- **症状**：简单用 `curl -o /dev/null -w %{http_code} https://gemini.google.com/app` 测得 `200`，但实际打开 Gemini 被拒或被 Clash Verge 内置解锁测试判红；另外在宿主机 TUN 开启时运行独立探测内核，几乎所有节点超时。
+- **根因**：
+  1. **HTTP 200 假阳性**：Google 即使对送中（`CHN`）、受限区（`HKG`/`IRN`）或风控 IP，访问 `https://gemini.google.com/` 依然返回 `HTTP 200` 与约 930KB HTML；真正的解锁开关是页面内嵌的 **`"45631641":true`** 以及合法三位地区码 `,2,1,200,"([A-Z]{2,3})"`（且不跳转到 `google_abuse` 或 `429 sorry/index`）；
+  2. **多出口漂移**：少数节点在两轮实测间于受限区（如 `IRN`）与可用区（如 `USA`）间切换，不能放入稳定组；
+  3. **TUN 路由回环**：宿主机 TUN 处于开启状态时，独立探测内核默认发出的出站连接会被回环吸入现有 TUN。
+- **修法**：
+  1. 独立探测内核配置显式绑定宿主机物理网卡 `interface-name: "<Physical NIC>"`（如 Windows 下 `"以太网"`），彻底绕开活跃 TUN；
+  2. 探测逻辑改为跟随跳转（`curl -L`）并同时校验 **`"45631641":true`**、合法三位地区码、无 `google_abuse`/`sorry/index`/`429`，建议两轮复核剔除出口漂移节点；
+  3. 定时测速组的健康检查 URL 使用 `https://www.gstatic.com/generate_204`（`expected-status: "204"`），避免高频访问 `gemini.google.com` 反而触发 `google_abuse`。
+
+---
+
+## 12. 节点名与实际出口城市不符，且需要按「国家 + 城市」粘性自动选择
+
+- **症状**：机场标注的地区常与真实出口不符（例如名称为日本/新加坡的节点实际出口在美国洛杉矶、新泽西、弗里蒙特或加拿大多伦多），且需要按国家或具体城市固定出口并避免恢复回切。
+- **修法**：
+  1. 对实测通过 Gemini 真解锁的节点，通过隔离内核并发查询 `ipinfo.io/json`（备选 `ip-api.com`）获取真实出口 `country` 与 `city`；
+  2. 在 `Script.js` 中为每个订阅同时生成「总自动选择」「按国家自动选择」「按城市自动选择」三层**粘性 `url-test`**（`tolerance: 5000`, `max-failed-times: 2`）以及「按国家/城市手动选择」入口；
+  3. 通过 `CUSTOM_NOTES` 在 `proxies` / `proxy-groups` / `rules` 三处安全重命名，为实测真通节点统一追加 `[Gemini真通·国家-城市]` 标注（订阅更新不丢失）。

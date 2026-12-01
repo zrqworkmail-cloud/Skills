@@ -1,9 +1,9 @@
 ---
 name: antigravity-flclash-ops
-description: Diagnose and safely maintain FlClash (Mihomo Meta) on Windows + WSL2 Mirrored networking for AI coding agents (Antigravity/Codex), including TUN MTU fixes, SSE stability, sticky url-test selection, geosite:cn + DoH split DNS, zero-restart hot-reload, passive 7-day monitoring, and read-only cross-agent knowledge sync.
+description: Diagnose and safely maintain FlClash / Clash Verge Rev (Mihomo Meta) on Windows + WSL2 Mirrored networking for AI coding agents (Antigravity/Codex), including TUN MTU fixes, SSE stability, sticky url-test selection, geosite:cn + DoH split DNS, zero-restart hot-reload, passive 7-day monitoring, and read-only cross-agent knowledge sync.
 ---
 
-# Antigravity + FlClash (Mihomo) Ops & Cross-Agent Sync
+# Antigravity + FlClash / Clash Verge Rev (Mihomo) Ops & Cross-Agent Sync
 
 Use this skill whenever diagnosing proxy/TUN connectivity, SSE streaming drops, ChatGPT/Gemini regional or Turnstile failures, domestic site misrouting, failover IP flapping, or maintaining a shared Codex ↔ Antigravity knowledge base on Windows + WSL2 (`networkingMode=Mirrored`).
 
@@ -27,12 +27,13 @@ Always separate failures into four distinct layers before changing any routing r
 ## Standard Operating Procedures
 
 - **Domestic sites misrouted or blocked**: Query Mihomo `/dns/query?name=<domain>&type=A`. Enable `geosite:cn` in `dns.nameserver-policy` and insert `GEOSITE,cn,DIRECT` immediately before `GEOIP,CN,DIRECT`. If a domestic DoH provider (e.g. AliDNS) returns `0.0.0.0` for specific domains, switch `direct-nameserver` and domestic policy DoH to Tencent DNSPod (`https://doh.pub/dns-query`).
-- **Sticky selection without IP flapping**: Do **not** use `type: fallback` with short intervals for AI/login traffic—`fallback` automatically failbacks to the #1 node whenever it briefly recovers, causing IP ping-pong. Convert **all** failover groups (native + regional + AI) to **sticky `type: url-test`** (`tolerance: 5000`, `interval: 240`, `timeout: 3000`, `max-failed-times: 2`, `lazy: true`) and keep regional pools strictly single-country.
-- **Per-subscription measured-country & 3-in-1 AI grouping**: Never trust airport node names or `gemini.google.com/app`-only tags (nodes named Japan may exit in Singapore, temporary nodes may exit in India, and web-only Gemini unlock does not guarantee `daily-cloudcode-pa.googleapis.com` Antigravity support). Run `scripts/probe_3in1.py` in an isolated temporary Mihomo core to measure actual Cloudflare `loc=` plus ChatGPT + Gemini API + Antigravity reachability, then generate per-subscription groups:
-  - `<subName> · AI全通（ChatGPT+Gemini+Antigravity）` (sticky `url-test`, TCP/unlock nodes prioritized)
-  - `<subName> · AI全通 · <Country>` (single-country 3-in-1 AI sticky groups)
-  - `<subName> · AI全通（手动）` (manual selector)
-  - `<subName> · 按国家分组` + `<subName> · <Country>故障转移` (strict single-country sticky groups)
+- **Sticky selection without IP flapping**: Never use `type: fallback` for AI/login traffic—`fallback` auto-failbacks to node #1 whenever it briefly recovers, causing IP ping-pong. Convert **all** failover groups (native + country + city + AI) to **sticky `type: url-test`** (`tolerance: 5000`, `interval: 240`, `timeout: 3000`, `max-failed-times: 2`, `lazy: true`) so a switch happens **only** after consecutive failures and **never** switches back until the active node itself fails. Use `https://www.gstatic.com/generate_204` (`expected-status: "204"`) for periodic group health checks so periodic probes do not trigger `google_abuse`.
+- **True Gemini unlock & per-country / per-city grouping**: Never trust airport node names or naive `gemini.google.com/app == 200` checks (Google returns `HTTP 200` + ~930KB HTML even for geo-blocked/risk-flagged IPs). Run `scripts/probe_3in1.py` in an isolated temporary Mihomo core bound to the physical NIC (`PROBE_INTERFACE="<Physical NIC>"` to bypass live TUN) to verify:
+  1. Real egress country & city (`ipinfo.io` / Cloudflare `loc=`)
+  2. True Gemini web unlock: Google feature flag `"45631641":true` + supported 3-letter region `,2,1,200,"([A-Z]{2,3})"` (not `CHN`/`HKG`/`IRN`, no `google_abuse` / `429 sorry/index`) + clean `generativelanguage` API region
+  3. ChatGPT (`auth.openai.com` + `wham/usage 401`) & Antigravity (`daily-cloudcode-pa 404` + `antigravity.google 200`)
+  Then generate per-subscription sticky url-test groups at both **country** and **city** granularity plus `CUSTOM_NOTES` annotations (`[Gemini真通·国家-城市]`).
+- **Clash Verge Rev Global Override Script**: Enforce `ENFORCED_DNS` (encrypted DoH + `geosite:cn`) and explicit AI proxy rules (`antigravity.google`, `daily-cloudcode-pa.googleapis.com`, `googleapis.com`, `google.com`, `openai.com`, `chatgpt.com`, `challenges.cloudflare.com`, `turnstile.com`) before subscription rules, and strip any `safebrowsing.googleapis.com,DIRECT` rule so Rule Mode works identically to Global Mode.
 - **Cold-restart drift check**: GUI preferences (`shared_preferences.json`) may reset `find-process-mode` or `tun.mtu` after a cold OS/client restart. Verify with `scripts/monitor_net.py --once` and resync via `scripts/hot_reload.py` when needed.
 - **Passive 7-day monitoring**: Schedule `scripts/monitor_net.py --once` every 30 minutes via cron (`*/30 * * * *`) with daily log rotation and 7-day retention (`chmod 600`). Monitor only—never auto-mutate configs.
 - **Cross-agent shared knowledge base**: Schedule `scripts/sync_codex_history.py` via cron (`15 */2 * * *`) to mirror Codex sessions/summaries read-only with secret redaction, full-UUID filenames, and `newline=""` idempotent diff writes.
