@@ -34,6 +34,7 @@ Always separate failures into four distinct layers before changing any routing r
   3. ChatGPT (`auth.openai.com` + `wham/usage 401`) & Antigravity (`daily-cloudcode-pa 404` + `antigravity.google 200`)
   Then generate per-subscription sticky url-test groups at both **country** and **city** granularity plus `CUSTOM_NOTES` annotations (`[Gemini真通·国家-城市]`).
 - **Clash Verge Rev Global Override Script**: Enforce `ENFORCED_DNS` (encrypted DoH + `geosite:cn`) and explicit AI proxy rules (`antigravity.google`, `daily-cloudcode-pa.googleapis.com`, `googleapis.com`, `google.com`, `openai.com`, `chatgpt.com`, `challenges.cloudflare.com`, `turnstile.com`) before subscription rules, and strip any `safebrowsing.googleapis.com,DIRECT` rule so Rule Mode works identically to Global Mode.
+- **Android FlClash Mobile Adaptation**: The same Mihomo override logic works 1:1 on Android FlClash (`scripts/flclash_mobile_template.js`) with two mobile adjustments: use standard single-arg `function main(config)` (matching subscriptions by main selector name, not `profileName`), disable `use-hosts` / `use-system-hosts` with battery-friendly `keep-alive-idle: 30` and `interval: 300` (`lazy: true`), and disable FlClash's built-in UI "Override DNS" toggle if you want the script's `ENFORCED_DNS` to take effect.
 - **Cold-restart drift check**: GUI preferences (`shared_preferences.json`) may reset `find-process-mode` or `tun.mtu` after a cold OS/client restart. Verify with `scripts/monitor_net.py --once` and resync via `scripts/hot_reload.py` when needed.
 - **Passive 7-day monitoring**: Schedule `scripts/monitor_net.py --once` every 30 minutes via cron (`*/30 * * * *`) with daily log rotation and 7-day retention (`chmod 600`). Monitor only—never auto-mutate configs.
 - **Cross-agent shared knowledge base**: Schedule `scripts/sync_codex_history.py` via cron (`15 */2 * * *`) to mirror Codex sessions/summaries read-only with secret redaction, full-UUID filenames, and `newline=""` idempotent diff writes.
@@ -46,4 +47,5 @@ Load only what the current task requires:
 - `scripts/probe_3in1.py`: Isolated multi-subscription prober for real egress country + 3-in-1 AI (ChatGPT + Gemini + Antigravity).
 - `scripts/monitor_net.py`: Read-only passive monitor (Mihomo runtime, node switches, SSE anomalies, 7-day log rotation).
 - `scripts/hot_reload.py`: Syntax validation + `PUT /configs?force=true` zero-restart hot-reload with auto-rollback.
+- `scripts/flclash_mobile_template.js`: Sanitized Android FlClash single-arg `main(config)` override template (encrypted DoH + `geosite:cn`, country/city sticky url-test selection, `CUSTOM_NOTES` annotation).
 - `scripts/sync_codex_history.py`: Read-only, idempotent, secret-redacting Codex history sync.

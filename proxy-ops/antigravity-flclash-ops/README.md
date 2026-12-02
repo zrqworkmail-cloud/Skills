@@ -1,6 +1,6 @@
 # antigravity-flclash-ops
 
-Windows 11 + WSL2（`networkingMode=Mirrored`）下，基于 **FlClash / Mihomo Meta** 的代理稳定性排障、零重启热更新、`geosite:cn` 国内分流、粘性自动选择（url-test + tolerance，非 fallback）与 **Codex ↔ Antigravity 跨 Agent 共享知识库** 运维技能包。
+Windows 11 + WSL2（`networkingMode=Mirrored`）与 **Android 手机端 FlClash** 下，基于 **FlClash / Clash Verge Rev (Mihomo Meta)** 的代理稳定性排障、零重启热更新、`geosite:cn` 国内分流、真·Gemini 解锁探测、国家/城市粘性自动选择（url-test + tolerance，非 fallback）与 **Codex ↔ Antigravity 跨 Agent 共享知识库** 运维技能包。
 
 ## 安装
 
