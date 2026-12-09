@@ -1,8 +1,11 @@
 // FlClash Mobile (Android) Override Script Template
 // - Standard single-argument entry: function main(config)
 // - Enforced encrypted DoH (doh.pub + geosite:cn + Google/Cloudflare DoH)
-// - Battery-friendly sticky url-test selection (url-test, tolerance: 5000, interval: 300, max-failed-times: 2, lazy: true)
+// - Battery-friendly sticky selection (url-test, tolerance: 5000, interval: 300, max-failed-times: 2, lazy: true)
+//   Worst-case failover = interval x max-failed-times (300 x 2 = 10 min). On desktop lower interval to 60 (~2 min).
+//   `fallback` is deliberately never used: it is NOT sticky and switches back as soon as node #1 recovers.
 // - Per-country and per-city Gemini-verified url-test groups + safe CUSTOM_NOTES annotation
+//   Group names say "自动选择" because that is what Clash Verge calls `url-test`; "故障转移" means `fallback`.
 //
 // Usage:
 //   1. Replace placeholder provider/node names in AUDIT_DATA and CUSTOM_NOTES with your own probed results.

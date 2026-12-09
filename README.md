@@ -14,7 +14,7 @@
 | [video-generator/codex-video-generator/](./video-generator/codex-video-generator/) | 学术动态视频与视频 PPT | Codex | Remotion 参考动效复用、KaTeX、完整分镜、无配音技术叙事及逐页可控视频 PPT |
 | [video-generator/codex-cutout-video-generator/](./video-generator/codex-cutout-video-generator/) | 数字剪纸动画 | Codex | Remotion 分层纸偶、人物动作与表情、道具交接、样片复核 |
 | [video-generator/scnet-video-generator/](./video-generator/scnet-video-generator/) | 视频制作 | SCNet | 镜头驱动的通用流程：分镜审批、时间轴校验、镜头配方卡与可复用模板 |
-| [proxy-ops/antigravity-flclash-ops/](./proxy-ops/antigravity-flclash-ops/) | 代理运维与跨 Agent 同步 | Antigravity / Codex | Windows + WSL2 Mirrored 下 FlClash/Mihomo TUN 排障、零重启热重载、`geosite:cn` + DoH 分流、粘性自动选择（url-test + tolerance，非 fallback）、7 天只读监控与跨 Agent 只读知识库同步 |
+| [proxy-ops/antigravity-flclash-ops/](./proxy-ops/antigravity-flclash-ops/) | 代理运维与跨 Agent 同步 | Antigravity / Codex | Windows + WSL2 Mirrored 下 FlClash/Mihomo TUN 排障、零重启热重载、`geosite:cn` + DoH 分流、粘性自动选择（`url-test` + `tolerance`，非 `fallback`）、7 天只读监控与跨 Agent 只读知识库同步 |
 
 各功能目录下的 `README.md` 是该领域的入口索引。
 
