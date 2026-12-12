@@ -93,3 +93,11 @@ cp -r video-generator/qoder-video-generator "$AGENT_USER_SKILLS_DIR/qoder-video-
 | `video-generator/codex-video-generator/` | `academic-motion-video-ppt` | `<用户级技能目录>/academic-motion-video-ppt/` |
 
 前两行的差异是历史沿革：`workbuddy-video-workflow` 是本机实际加载的技能名，`HANDOFF.md`、`README.md` 与多份分镜文档都按它引用；为保持加载链一致，发布目录改名后 `name` 保持不变，这里以对照表消除歧义。
+
+## 学习资料整理
+
+新增 [study-material-generator/](./study-material-generator/)：按原文整理考试预测、语言学习讲义和其他学习资料，清除广告与网页杂项，并遵循用户认可的简洁 A4 单栏 PDF 风格。
+
+当前平台实现：
+
+- [codex-study-material-generator](./study-material-generator/codex-study-material-generator/)：Codex 版本；保留原始题目、范文和译文，按用户样稿使用宋体与 Times New Roman 排版。
