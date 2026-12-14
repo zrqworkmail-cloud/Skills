@@ -5,7 +5,7 @@
  * 钉住「时间轴闭合」里最容易写错的两条规则，防止改校验逻辑时把拦截改没了：
  *   1. 末镜不能再接转场
  *   2. 转场重叠不能吃掉整镜
- * 另配一条正例，确保断言不是恒真（否则脚本永远 PASS）。
+ * 同时检查渲染入口要求的对象与字符串类型；配正例防止误拒合法输入。
  *
  * 用法：node scripts/test-timeline.mjs
  * 退出码：0 全部通过；1 有用例失败；2 环境或读写错误
@@ -48,6 +48,18 @@ const totalMismatch = () => {
   return timeline;
 };
 
+const withId = (id) => {
+  const timeline = base();
+  timeline.shots[0].id = id;
+  return timeline;
+};
+
+const withCard = (card) => {
+  const timeline = base();
+  timeline.shots[0].transition.card = card;
+  return timeline;
+};
+
 const cases = [
   {
     name: '正例：一处叠化 + 两处硬切',
@@ -58,6 +70,31 @@ const cases = [
       stderr: [],
     },
   },
+  {
+    name: '正例：字符串镜头与转场卡 id',
+    timeline: withCard('wipe-move-2'),
+    expect: {code: 0, stdout: ['✓ PASS 时间轴闭合']},
+  },
+  ...[null, []].map((timeline) => ({
+    name: `负例：顶层为 ${JSON.stringify(timeline)}`,
+    timeline,
+    expect: {code: 1, stderr: ['时间轴顶层必须是 JSON 对象']},
+  })),
+  {
+    name: '负例：镜头不是对象',
+    timeline: {...base(), shots: [null]},
+    expect: {code: 1, stderr: ['shots[0]: 镜头必须是对象']},
+  },
+  ...[42, '   '].map((id) => ({
+    name: `负例：镜头 id 为 ${JSON.stringify(id)}`,
+    timeline: withId(id),
+    expect: {code: 1, stderr: ['id 必须是非空字符串']},
+  })),
+  ...[123, null, ['zoom']].map((card) => ({
+    name: `负例：转场卡 id 为 ${JSON.stringify(card)}`,
+    timeline: withCard(card),
+    expect: {code: 1, stderr: ['transition.card 必须是卡片 id']},
+  })),
   {
     name: '负例：末镜挂转场',
     timeline: lastShotWithTransition(),

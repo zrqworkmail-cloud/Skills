@@ -41,6 +41,12 @@ try {
   process.exit(2);
 }
 
+const isRecord = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
+if (!isRecord(timeline)) {
+  console.error('✗ 校验失败：时间轴顶层必须是 JSON 对象');
+  process.exit(1);
+}
+
 const errors = [];
 const warnings = [];
 const {fps, durationInFrames, shots} = timeline;
@@ -58,10 +64,15 @@ let transitionCount = 0;
 const seen = new Set();
 
 for (const [i, shot] of list.entries()) {
-  const label = `shots[${i}]${shot?.id ? `(${shot.id})` : ''}`;
+  if (!isRecord(shot)) {
+    errors.push(`shots[${i}]: 镜头必须是对象`);
+    continue;
+  }
+  const label = `shots[${i}]${typeof shot.id === 'string' && shot.id ? `(${shot.id})` : ''}`;
   const next = list[i + 1];
 
-  if (!shot?.id) errors.push(`${label}: 缺少 id`);
+  if (shot.id == null || shot.id === '') errors.push(`${label}: 缺少 id`);
+  else if (typeof shot.id !== 'string' || !shot.id.trim()) errors.push(`${label}: id 必须是非空字符串`);
   else if (seen.has(shot.id)) errors.push(`${label}: id 重复`);
   else seen.add(shot.id);
 
@@ -79,7 +90,7 @@ for (const [i, shot] of list.entries()) {
     const transition = shot.transition;
     if (next === undefined) {
       errors.push(`${label}: 最后一镜不能再接转场，删掉 transition`);
-    } else if (typeof transition !== 'object' || transition === null || Array.isArray(transition)) {
+    } else if (!isRecord(transition)) {
       errors.push(`${label}: transition 必须是对象`);
     } else {
       if (!TRANSITION_TYPES.has(transition.type)) {
@@ -88,7 +99,10 @@ for (const [i, shot] of list.entries()) {
       if (transition.direction !== undefined && !WIPE_DIRECTIONS.has(transition.direction)) {
         errors.push(`${label}: transition.direction 取值为 ${[...WIPE_DIRECTIONS].join(' / ')}`);
       }
-      if (transition.card !== undefined && !CARD_ID.test(String(transition.card))) {
+      if (
+        transition.card !== undefined &&
+        (typeof transition.card !== 'string' || !CARD_ID.test(transition.card))
+      ) {
         errors.push(`${label}: transition.card 必须是卡片 id（小写短横线）`);
       }
 
