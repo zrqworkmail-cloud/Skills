@@ -1,11 +1,15 @@
 ---
 name: paper-story-video
-description: Use for Chinese narrative paper-cut animations, executable shot lists for the bundled local Canvas studio, original animated scenes, or frame-accurate MP4 rendering and review. Not a general text-to-video model.
+description: Use for Chinese narrative paper-cut animations, Douyin story openings and title placement, executable shot lists for the bundled local Canvas studio, original animated scenes, or frame-accurate MP4 rendering and review. Not a general text-to-video model.
 ---
 
 # 纸偶故事动画
 
-**抖音故事优先。** 做抖音、剧情短片或重剪开头时，先按 [前五秒与故事设计](references/douyin.md) 选开场。第一帧给具体的人或物，第 3 秒前让观众看见一个疑点，第 5 秒前给新线索或部分答案。中段交代人物的阻碍、选择与后果，结尾用开场细节回答问题。先静音试播前 5 秒，检查后再看完整片。三到五秒是创作目标，不能据此承诺留存提升。
+**抖音故事优先。** 做抖音、剧情短片或重剪开头时，先按 [前五秒与故事设计](references/douyin.md) 选开场。第一帧给具体的人或物，第 3 秒前让观众看见一个疑点，第 5 秒前给新线索或部分答案。中段交代人物的阻碍、选择与后果，结尾用开场细节回答问题。先静音试播前 5 秒，检查后再点「连看片名」检查衔接，最后看完整片。三到五秒是创作目标，不能据此承诺留存提升。
+
+**先讲出关键情节，再亮片名。** 开头三至五秒给疑点和新线索。等观众看清第一个关键动作或读完意外回答，单独出一次短片名，随后用具体动作接住悬念。按剧情选切点，别卡死在第 5 秒。片名计入总时长，音乐保持连续。
+
+片名行示例 `片名 / 2 / 留灯`。第三栏用 1 至 12 字纯文本，不加竖线，不提前说出答案。默认练习在母亲答完后出片名，连看前 8.5 秒覆盖问答、片名和山路。
 
 [18 秒对话练习](assets/story.txt) 可直接使用。片场点「恢复抖音版」，再点「试播前 5 秒」。命令行用 `python scripts/render.py --story assets/story.txt --preview 5 --out hook-01.mp4`。
 
@@ -19,6 +23,7 @@ description: Use for Chinese narrative paper-cut animations, executable shot lis
 
 ```powershell
 python scripts/render.py --story assets/story.txt --preview 5 --out sample.mp4
+python scripts/render.py --story assets/story.txt --preview 8.5 --out title-test.mp4
 python scripts/render.py --story assets/story.txt --out demo.mp4
 ```
 

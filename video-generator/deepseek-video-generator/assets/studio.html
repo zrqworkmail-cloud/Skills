@@ -8,16 +8,17 @@
 <header><h1><strong>纸偶</strong>片场　<small>分镜预演与导出</small></h1><small>本地运行　/　1280 × 720　/　30 帧时间轴</small></header>
 <section><article><canvas width="1280" height="720"></canvas>
 <input id="line" type="range" min="0" step="1" value="0" aria-label="预览进度">
-<div class="row"><button id="play" class="dark">播放</button><button id="first5">试播前 5 秒</button><button id="back">回到开头</button><span id="shot"></span><span id="counter"></span></div>
+<div class="row"><button id="play" class="dark">播放</button><button id="first5">试播前 5 秒</button><button id="through">连看片名</button><button id="back">回到开头</button><span id="shot"></span><span id="counter"></span></div>
 <div id="notice" role="status"></div>
 </article>
-<article><h2>01　粘贴分镜</h2><small>每行一个镜头，按「镜头名 / 秒数 / 字幕」填写。</small>
+<article><h2>01　粘贴分镜</h2><small>每行一个镜头。关键情节后加一行「片名 / 2 / 留灯」。</small>
 <textarea id="script" rows="7" spellcheck="false" aria-label="分镜表">敲门 / 2.4 / “娘，您咋知道我今晚回？”
 团聚 / 2.6 / “我哪知道呀。”
-归途 / 3 / “可我走了一路……”
-夜村 / 3 / “就咱家还亮着灯。”
-等候 / 3 / “我要是明天才回呢？”
-灯火 / 4 / “傻闺女，娘|每晚都点|。”</textarea>
+片名 / 2 / 留灯
+归途 / 2.5 / “可我走了一路……”
+夜村 / 2.5 / “就咱家还亮着灯。”
+等候 / 2.5 / “我要是明天才回呢？”
+灯火 / 3.5 / “傻闺女，娘|每晚都点|。”</textarea>
 <div class="row"><button id="apply" class="dark">检查并预览</button><button id="txt">保存分镜</button><button id="hook">旧版对照</button><button id="reset">恢复抖音版</button></div>
 <h2 style="margin-top:20px">02　选择音乐并导出</h2>
 <input id="sound" type="file" accept="audio/*" aria-label="选择音乐"><div class="row"><small id="track">未选音乐，导出静音视频。</small><button id="mute">移除音乐</button></div>
@@ -25,7 +26,7 @@
 <small>录制时保持标签页在前台。全片按实际时长播放一次，结束后点击保存。浏览器决定格式，精确逐帧导出请用工程包。</small>
 </article></section>
 <details open><summary>镜头表　·　点击任一项，预览该动作。原分镜保留在右侧文本框中。</summary><div id="cards"></div></details>
-<footer>纸偶故事动画　1.1　｜　动作由预设镜头决定。字幕不会自动生成画面。刷新页面前请先保存分镜。</footer></main>
+<footer>纸偶故事动画　1.2　｜　动作由预设镜头决定。字幕不会自动生成画面。刷新页面前请先保存分镜。</footer></main>
 <script>
 
 const cv=document.querySelector("canvas"), c=cv.getContext("2d",{alpha:false,willReadFrequently:true})
@@ -582,14 +583,32 @@ function lights(six){
  else {table(456);lamp(643,523,3.2);ember(636,311,85,217)}
  motes(42)
 }
+function filmTitle(name){
+ village(.08,.36+u*.30,28*u)
+ B(0,0,1280,720,G(0,720,'#090e22ad','#12122ac2','#180e18a8'))
+ glow(640,485,521,'#d975362e',.76)
+ motes(52,1.4)
+ let a=go(0,.12)*(1-go(.90,1)),b=[...name],sz=min(152,960/(b.length*1.12))
+ alpha(a,()=>{
+   let w=sz*1.115,span=(b.length-1)*w/2
+   shadow(12,0,5,'#0b0b15dc')
+   b.forEach((ch,i)=>text(ch,640-span+w*i,317+10*(1-a),sz,'#ffedc1','STXingkai,KaiTi,STKaiti,serif'))
+   un()
+   let tail=min(325,span+sz*.65)*go(.01,.27)
+   for(let h of [-1,1])if(tail>24)L('#dbab6fc4',1.7,640+h*22,425,640+h*tail,425)
+   P('#f8c981',640,418,648,425,640,432,632,425)
+ })
+}
+
 const scenes={
+ 片名:()=>filmTitle(cuts[n].words),
  夜村:()=>village(.04,.13,56*u),亮灯:()=>village(0,.03+.97*go(0,.88),-81+72*u),天明:()=>village(go(0,.99),1-.9*u,56*u),
  等候:()=>waiting(false),归途:returning,敲门:door,团聚:()=>waiting(true),灯火:()=>lights(false),
  空凳:()=>empty(false),磨粮:mill,灶房:kitchen,摊饼:overhead,昼夜:night,困倦:()=>sleepy(false),
  合眼:()=>sleepy(true),烫手:burn,捧水:water,洗脸:splash,揭饼:peel,叠饼:pile,送粮:()=>trail(false),
  交接:gift,吃饼:soldier,纳鞋:shoes,带路:()=>trail(true),手疤:scarShot,行军:()=>march(.45),六灯:()=>lights(true)
 }
-const catalog={"夜村":"山村深夜，零星窗灯","亮灯":"全村的窗灯陆续点亮","天明":"山村天色渐亮","等候":"灰发老人守着灯和饭等人","归途":"棕衣花头巾女子沿山路向右走","敲门":"棕衣女子敲门，老人开门","团聚":"棕衣女子与老人隔桌相望","灯火":"一盏油灯特写","空凳":"空凳上搭着蓝花头巾","磨粮":"多人推磨、添粮","灶房":"蓝头巾女子照看三盘鏊子","摊饼":"俯视木刮板摊饼","昼夜":"窗外由暗到亮再变暗","困倦":"蓝头巾女子在灶边勉强支撑","合眼":"蓝头巾女子闭眼特写","烫手":"手碰到热鏊子又收回","捧水":"蓝袖双手捧水","洗脸":"蓝头巾女子用水醒神","揭饼":"鏊子上揭起薄饼","叠饼":"将一摞饼叠到另一摞上","送粮":"妇女背着饼走山路","交接":"蓝袖人把一篮饼交给军人","吃饼":"战士捧起饼微笑","纳鞋":"针线穿过布鞋鞋底","带路":"女子举火把带队走山路","手疤":"手上疤痕与孩子的手指","行军":"战士经过村庄","六灯":"六盏油灯依次亮起"}
+const catalog={片名:"只写片名，接在关键动作或回答后","夜村":"山村深夜，零星窗灯","亮灯":"全村的窗灯陆续点亮","天明":"山村天色渐亮","等候":"灰发老人守着灯和饭等人","归途":"棕衣花头巾女子沿山路向右走","敲门":"棕衣女子敲门，老人开门","团聚":"棕衣女子与老人隔桌相望","灯火":"一盏油灯特写","空凳":"空凳上搭着蓝花头巾","磨粮":"多人推磨、添粮","灶房":"蓝头巾女子照看三盘鏊子","摊饼":"俯视木刮板摊饼","昼夜":"窗外由暗到亮再变暗","困倦":"蓝头巾女子在灶边勉强支撑","合眼":"蓝头巾女子闭眼特写","烫手":"手碰到热鏊子又收回","捧水":"蓝袖双手捧水","洗脸":"蓝头巾女子用水醒神","揭饼":"鏊子上揭起薄饼","叠饼":"将一摞饼叠到另一摞上","送粮":"妇女背着饼走山路","交接":"蓝袖人把一篮饼交给军人","吃饼":"战士捧起饼微笑","纳鞋":"针线穿过布鞋鞋底","带路":"女子举火把带队走山路","手疤":"手上疤痕与孩子的手指","行军":"战士经过村庄","六灯":"六盏油灯依次亮起"}
 let cuts=[],frames=0,now=0
 function parseStory(src){
  let end=0,list=[],notes=[]
@@ -605,8 +624,14 @@ function parseStory(src){
   c.font='39px STZhongsong,SimSun'
   if([...plain].length>25||c.measureText(plain).width>1120)fail('字幕超过安全长度，请缩短至 25 字以内。')
   if([...plain].length>+sec*6)notes.push('第 '+(j+1)+' 行读得较快')
+  if(key==='片名'){
+   if(!words||subtitle.includes('|')||[...plain].length>12)fail('片名用 1 至 12 字纯文本，不加竖线。')
+   if(list.some(x=>x.key==='片名'))fail('全片只需一次正式片名。')
+   if(!list.length)notes.push('片名前先安排关键情节')
+  }
   const len=Math.round(+sec*30);list.push({key,start:end,len,words});end+=len
  }
+ if(list.length&&list[list.length-1].key==='片名')notes.push('片名后请接故事正文')
  if(!list.length)throw Error('请先填入一行分镜。')
  return {list,end,notes}
 }
@@ -621,7 +646,7 @@ function renderAt(frame){
  c.setTransform(1,0,0,1,0,0);B(0,0,1280,720,'#141827')
  cam(640,360,1.005+.042*ease(u),scenes[sh.key])
  B(0,0,1280,720,grainPattern);shade()
- if(sh.words){B(0,483,1280,237,G(483,720,'#0c081000','#0f091446','#09060dbd'));txt(sh.words,631,39)}
+ if(sh.key!=='片名'&&sh.words){B(0,483,1280,237,G(483,720,'#0c081000','#0f091446','#09060dbd'));txt(sh.words,631,39)}
 }
 
 
@@ -690,10 +715,10 @@ async function start(record=false,short=false){
  base=performance.now()
  function tick(){
   let index=origin+Math.floor((performance.now()-base)*.03)
-  const endFrame=short?Math.min(150,frames):frames
+  const endFrame=typeof short==='number'?short:short?Math.min(150,frames):frames
   if(index>=endFrame||(record&&document.hidden)){
    if(record&&document.hidden)bad=true
-   renderAt(endFrame-1);update();stopPlay();if(short)statusNote("试播结束 · 这时观众知道了什么，还想知道什么？");if(rec&&rec.state!=='inactive')rec.stop();return
+   renderAt(endFrame-1);update();stopPlay();if(short)statusNote(typeof short==='number'?'连看结束 · 片名有没有打断动作？正文接住了哪个问题？':'试播结束 · 这时观众知道了什么，还想知道什么？');if(rec&&rec.state!=='inactive')rec.stop();return
   }
   if(index!==now||record){renderAt(index);update()}
   request=requestAnimationFrame(tick)
@@ -703,6 +728,12 @@ async function start(record=false,short=false){
 }
 el('apply').onclick=()=>setScene(el('script').value)
 el('play').onclick=()=>start()
+el('through').onclick=()=>{
+ if(loading||!setScene(el('script').value))return
+ const card=cuts.find(x=>x.key==='片名')
+ if(!card){statusNote('还没有片名。关键情节之后另起一行，例如 片名 / 2 / 留灯');return}
+ start(false,Math.min(frames,card.start+card.len+45))
+}
 el('first5').onclick=()=>{if(!loading && setScene(el('script').value)) start(false,true)}
 const hookStory="夜村 / 3 / 夜深了，山里还亮着|一盏灯|。\n等候 / 3 / 她把饭热了又热。\n归途 / 3 / 山路那头，终于有了脚步声。\n敲门 / 3 / 门刚敲了一下，就开了。\n团聚 / 3 / “娘，您怎么还没睡？”\n灯火 / 3 / “我给你|留着灯|呢。”"
 el('hook').onclick=()=>{
@@ -727,7 +758,7 @@ el('txt').onclick=()=>{
 }
 for(let [k,v] of Object.entries(catalog)){
  let b=document.createElement('button');b.textContent=k;let label=document.createElement('small');label.textContent=v;b.appendChild(label)
- b.onclick=()=>{if(setScene(k+' / 3 / -',true)){edited=false;start();edited=true;cv.scrollIntoView({block:'nearest'})}}
+ b.onclick=()=>{if(setScene(k==='片名'?'片名 / 2 / 留灯':k+' / 3 / -',true)){edited=false;start();edited=true;cv.scrollIntoView({block:'nearest'})}}
  el('cards').appendChild(b)
 }
 setScene(el('script').value)
