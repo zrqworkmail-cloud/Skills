@@ -5,6 +5,10 @@ description: Use for Chinese narrative paper-cut animations, executable shot lis
 
 # 纸偶故事动画
 
+**抖音故事优先。** 做抖音、剧情短片或重剪开头时，先按 [前五秒与故事设计](references/douyin.md) 选开场。第一帧给具体的人或物，第 3 秒前让观众看见一个疑点，第 5 秒前给新线索或部分答案。中段交代人物的阻碍、选择与后果，结尾用开场细节回答问题。先静音试播前 5 秒，检查后再看完整片。三到五秒是创作目标，不能据此承诺留存提升。
+
+[18 秒对话练习](assets/story.txt) 可直接使用。片场点「恢复抖音版」，再点「试播前 5 秒」。命令行用 `python scripts/render.py --story assets/story.txt --preview 5 --out hook-01.mp4`。
+
 先读任务中的主题、证据、必须出现的动作、片长和音乐。判断自己能否读取工程、运行程序和查看图片。只报告实际做过的工作。软件入口相对本目录，所需材料随本包提供，不需要访问作者电脑。
 
 1. 普通聊天用 [分镜指令](references/chat.txt) 中的格式和镜头清单。用户要可粘贴结果时直接给三列纯文本。不能执行就把“待本地渲染”与分镜分开发送，用户仅要输入时只发分镜。
@@ -14,7 +18,7 @@ description: Use for Chinese narrative paper-cut animations, executable shot lis
 5. 带执行工具时用 [脚本](scripts/render.py) 从技能目录运行。默认不加音乐，用户指定音乐时显式传入真实文件。视频用另一名字，避免覆盖。默认 Chrome，亦可传 --browser msedge。每改一次分镜、声音或画面都重验受影响的输出。
 
 ```powershell
-python scripts/render.py --story assets/story.txt --preview 3 --out sample.mp4
+python scripts/render.py --story assets/story.txt --preview 5 --out sample.mp4
 python scripts/render.py --story assets/story.txt --out demo.mp4
 ```
 

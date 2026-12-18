@@ -8,24 +8,24 @@
 <header><h1><strong>纸偶</strong>片场　<small>分镜预演与导出</small></h1><small>本地运行　/　1280 × 720　/　30 帧时间轴</small></header>
 <section><article><canvas width="1280" height="720"></canvas>
 <input id="line" type="range" min="0" step="1" value="0" aria-label="预览进度">
-<div class="row"><button id="play" class="dark">播放</button><button id="back">回到开头</button><span id="shot"></span><span id="counter"></span></div>
+<div class="row"><button id="play" class="dark">播放</button><button id="first5">试播前 5 秒</button><button id="back">回到开头</button><span id="shot"></span><span id="counter"></span></div>
 <div id="notice" role="status"></div>
 </article>
 <article><h2>01　粘贴分镜</h2><small>每行一个镜头，按「镜头名 / 秒数 / 字幕」填写。</small>
-<textarea id="script" rows="7" spellcheck="false" aria-label="分镜表">夜村 / 3 / 夜深了，山里还亮着|一盏灯|。
-等候 / 3 / 她把饭热了又热。
-归途 / 3 / 山路那头，终于有了脚步声。
-敲门 / 3 / 门刚敲了一下，就开了。
-团聚 / 3 / “娘，您怎么还没睡？”
-灯火 / 3 / “我给你|留着灯|呢。”</textarea>
-<div class="row"><button id="apply" class="dark">检查并预览</button><button id="txt">保存分镜</button><button id="reset">恢复示例</button></div>
+<textarea id="script" rows="7" spellcheck="false" aria-label="分镜表">敲门 / 2.4 / “娘，您咋知道我今晚回？”
+团聚 / 2.6 / “我哪知道呀。”
+归途 / 3 / “可我走了一路……”
+夜村 / 3 / “就咱家还亮着灯。”
+等候 / 3 / “我要是明天才回呢？”
+灯火 / 4 / “傻闺女，娘|每晚都点|。”</textarea>
+<div class="row"><button id="apply" class="dark">检查并预览</button><button id="txt">保存分镜</button><button id="hook">旧版对照</button><button id="reset">恢复抖音版</button></div>
 <h2 style="margin-top:20px">02　选择音乐并导出</h2>
 <input id="sound" type="file" accept="audio/*" aria-label="选择音乐"><div class="row"><small id="track">未选音乐，导出静音视频。</small><button id="mute">移除音乐</button></div>
 <div class="row" style="margin:13px 0"><button id="record" class="primary">录制并导出</button><a hidden id="save">保存视频</a></div>
 <small>录制时保持标签页在前台。全片按实际时长播放一次，结束后点击保存。浏览器决定格式，精确逐帧导出请用工程包。</small>
 </article></section>
 <details open><summary>镜头表　·　点击任一项，预览该动作。原分镜保留在右侧文本框中。</summary><div id="cards"></div></details>
-<footer>纸偶故事动画　1.0　｜　动作由预设镜头决定。字幕不会自动生成画面。刷新页面前请先保存分镜。</footer></main>
+<footer>纸偶故事动画　1.1　｜　动作由预设镜头决定。字幕不会自动生成画面。刷新页面前请先保存分镜。</footer></main>
 <script>
 
 const cv=document.querySelector("canvas"), c=cv.getContext("2d",{alpha:false,willReadFrequently:true})
@@ -652,7 +652,7 @@ async function prepareAudio(){
  if(!audioCtx)audioCtx=new AudioContext()
  await audioCtx.resume()
 }
-async function start(record=false){
+async function start(record=false,short=false){
  if(recording||loading)return
  if(active){stopPlay();if(!record)return}
  if((edited||record)&&!setScene(el('script').value))return
@@ -690,9 +690,10 @@ async function start(record=false){
  base=performance.now()
  function tick(){
   let index=origin+Math.floor((performance.now()-base)*.03)
-  if(index>=frames||(record&&document.hidden)){
+  const endFrame=short?Math.min(150,frames):frames
+  if(index>=endFrame||(record&&document.hidden)){
    if(record&&document.hidden)bad=true
-   renderAt(frames-1);update();stopPlay();if(rec&&rec.state!=='inactive')rec.stop();return
+   renderAt(endFrame-1);update();stopPlay();if(short)statusNote("试播结束 · 这时观众知道了什么，还想知道什么？");if(rec&&rec.state!=='inactive')rec.stop();return
   }
   if(index!==now||record){renderAt(index);update()}
   request=requestAnimationFrame(tick)
@@ -702,6 +703,13 @@ async function start(record=false){
 }
 el('apply').onclick=()=>setScene(el('script').value)
 el('play').onclick=()=>start()
+el('first5').onclick=()=>{if(!loading && setScene(el('script').value)) start(false,true)}
+const hookStory="夜村 / 3 / 夜深了，山里还亮着|一盏灯|。\n等候 / 3 / 她把饭热了又热。\n归途 / 3 / 山路那头，终于有了脚步声。\n敲门 / 3 / 门刚敲了一下，就开了。\n团聚 / 3 / “娘，您怎么还没睡？”\n灯火 / 3 / “我给你|留着灯|呢。”"
+el('hook').onclick=()=>{
+ const box=el('script')
+ if(box.value!==box.defaultValue && box.value!==hookStory && !confirm('替换当前分镜？如需保留，请先取消并保存分镜。'))return
+ box.value=hookStory;el('save').hidden=true;el('apply').click()
+}
 el('record').onclick=()=>start(true)
 el('script').oninput=()=>{edited=true;stopPlay();el('save').hidden=true;statusNote('已修改，请检查并预览。')}
 el('line').oninput=()=>{stopPlay();renderAt(+el('line').value);update()}

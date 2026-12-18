@@ -1,6 +1,10 @@
-# 纸偶故事动画 · paper-story-video 1.0
+# 纸偶故事动画 · paper-story-video 1.1
 
 用 DeepSeek 或其他对话模型写三列分镜，用本地 Canvas 绘制，再导出视频。内置 28 个山村、家庭和支前题材的动作。字幕只改变文字，新地点、人物和动作要单独绘制。和相邻的 Remotion 剪纸包各自独立。
+
+## 抖音短片先看前五秒
+
+先读 [故事设计](references/douyin.md)，再把 [新版练习](assets/story.txt) 放进片场，或点「恢复抖音版」。点「试播前 5 秒」看第一个动作和早期回答，再核对结尾能否解释开头。命令行可用 `python scripts/render.py --story assets/story.txt --preview 5 --out hook-test.mp4`。
 
 ## 先跑 18 秒示例
 
@@ -23,4 +27,4 @@ python scripts/render.py --story assets/story.txt --out story.mp4
 
 ## 来源与范围
 
-本包整理自《沂蒙六姐妹·一张合影，六个名字》的原创 Canvas 工程和《留灯》练习。保留 31 镜分解与可核对的史料链接。公开版不含案例文件夹、历史照片、参考片画面、成片和音乐。手册中注明完整包的操作仅适用于另有案例素材的版本。按[音轨指引](../assets/audio/README.md)自备可以使用的录音。原创代码与文档适用[仓库许可](../../LICENSE)。
+本包整理自《沂蒙六姐妹·一张合影，六个名字》的原创 Canvas 工程和《留灯》练习。保留 31 镜分解与可核对的史料链接。GitHub 公开版不含案例文件夹、历史照片、参考片画面、成片和音乐。手册中注明完整包的操作仅适用于另有案例素材的版本。按[音轨指引](../assets/audio/README.md)自备可以使用的录音。原创代码与文档适用[仓库许可](../../LICENSE)。
