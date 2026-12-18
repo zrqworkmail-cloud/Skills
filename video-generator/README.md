@@ -10,6 +10,7 @@
 | [qoder-video-generator/](./qoder-video-generator/) | Qoder / Codex | 本地知识短片产线 v9.2：S0–S11、视觉实验／连续演示、brief/frame/shotlist 输入契约、关键机制样片确认、交付 MP4 逐项复验。含流程手册、模板与 35 个工具脚本 |
 | [codex-video-generator/](./codex-video-generator/) | Codex | 学术动态技术视频与逐页可控视频 PPT；参考动效复用、数学排版、完整分镜与归档校验 |
 | [codex-cutout-video-generator/](./codex-cutout-video-generator/) | Codex | 数字剪纸人物表演、关节绑定、图层堆叠、表情时序和样片确认 |
+| [deepseek-video-generator/](./deepseek-video-generator/) | DeepSeek / Codex | 中文分镜指令、28 个可复用动作、Canvas 预演、逐帧导出和验收脚本 |
 | [scnet-video-generator/](./scnet-video-generator/) | SCNet | 镜头驱动的通用流程：四阶段八环节、四道门禁、镜头配方卡与两个零依赖校验脚本；含设计令牌、运镜与构图模板 |
 
 ## 选哪一套
@@ -19,6 +20,7 @@
 - 需要**学术计算机制动画与按完整分镜控制的 PowerPoint** → `codex-video-generator`，运行时技能名为 `academic-motion-video-ppt`。
 - 需要**通用、可审批、可复现**的镜头级流程，且能套到任意引擎 → `scnet-video-generator`。
 - 需要**二维剪纸人物表演、分层纸偶和物件交接** → `codex-cutout-video-generator`，运行时技能名为 `layered-cutout-animation`。
+- 需要**让对话模型写三列分镜，用本地画布制作纸偶短片** → `deepseek-video-generator`，运行时技能名为 `paper-story-video`。
 - **同一任务只选一套，不叠加多套门禁。** 各套流程的阶段划分、样稿定义与验收口径不同，混用会产生互相矛盾的判据。
 
 ## 子目录结构约定
