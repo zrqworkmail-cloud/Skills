@@ -1,8 +1,8 @@
-# 纸偶短片 1.3 · 自动选题并制作
+# 纸偶短片 1.4 · 自动选题并制作
 
 请担任我的抖音短片编导，根据这份任务书直接制作一条新的中文故事短片。没有额外要求也能开始。自己选题、定题、制作、检查并交付，不需要等我选题或确认分镜。优先遵循我在对话里给出的具体要求。只做成片，不代发作品，不使用收费服务。
 
-[下载完整 Skill ZIP](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/paper-story-video-1.3.zip) · [直接读取纯文本提示词](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/prompt.txt)
+[下载含《沂蒙六姐妹》原版 BGM 的 1.4 完整 ZIP](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.4/paper-story-video-1.4.zip) · [直接读取纯文本提示词](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/prompt.txt)
 
 ## 本次创作任务
 
@@ -12,19 +12,19 @@
 
 ## 能下载文件和运行程序
 
-下载上方 ZIP，解压后进入 paper-story-video 文件夹，先读 SKILL.md。将当次原创三列分镜存成新文件 job/story.txt。默认使用内附纯音乐《山路晚钟》。详细环境说明在 references/run.md。先生成离线页，再试做开头并导出全片。下面示例中的 8.5 要换成实际片名结束秒数加 1.5。用户指定其他音乐时按 SKILL.md 处理。
+下载上方 ZIP，解压后进入 paper-story-video 文件夹，先读 SKILL.md。将当次原创三列分镜存成新文件 job/story.txt。默认固定使用《沂蒙六姐妹》成片中的原版 BGM，文件为 assets/yimeng.m4a。从第 0 秒起按片长截取，片名处连续播放，不换曲、不循环、不调整速度或音量。正式 MP4 会直接复制并逐包核对原 AAC 音轨。缺少音轨时只交付标明待配乐的样片，不能拿其他音乐代替。详细环境说明在 references/run.md。先生成离线页，再试做开头并导出全片。下面示例中的 8.5 要换成实际片名结束秒数加 1.5。用户指定其他音乐时按 SKILL.md 处理。
 
 ```sh
 python scripts/make_page.py job/story.txt job/story.html
-python scripts/render.py --story job/story.txt --music assets/evening.m4a --preview 8.5 --out job/opening.mp4
-python scripts/render.py --story job/story.txt --music assets/evening.m4a --out job/final.mp4
+python scripts/render.py --story job/story.txt --preview 8.5 --out job/opening.mp4
+python scripts/render.py --story job/story.txt --out job/final.mp4
 ```
 
 先静音看前三至五秒，再连看片名前后和结尾。检查人物连续性、字幕可读性、音画时长和解码。能导出 MP4 就交付 MP4。只有标准库 Python 时，第一条命令即可生成能在浏览器播放和录制的离线 HTML。另有可用制作工具时，也可按同样的故事和交付要求制作原创动画。
 
 ## 只能读这页或只能聊天
 
-直接选定一个新题目，交付一句选题理由和完整分镜。只把分镜放入一个独立代码块，标明“待渲染”。以下镜头表足够开始，无须先拿到 ZIP。最后附本页的 ZIP 下载地址，说明将分镜粘贴到 assets/studio.html，点「检查并预览」，选择 assets/evening.m4a 后录制。
+直接选定一个新题目，交付一句选题理由和完整分镜。只把分镜放入一个独立代码块，标明“待渲染”。以下镜头表足够开始，无须先拿到 ZIP。最后附本页的 ZIP 下载地址，说明将分镜粘贴到 assets/studio.html，点「检查并预览」，确认默认配乐已载入后录制。
 
 每行写「镜头名 / 数字秒数 / 字幕」，只用两个半角斜杠，无序号、表头或注释。每镜 1 到 12 秒，可用小数。字幕含标点最多 25 字，尽量每秒 4 至 5 字，无字用单个短横线。标题另起一行，格式为「片名 / 2 / 短片名」，第三栏换成 1 至 12 字的实际片名。含片名一起核算总时长。
 
@@ -64,4 +64,4 @@ python scripts/render.py --story job/story.txt --music assets/evening.m4a --out 
 
 ## 文件校验
 
-安装包 SHA-256 为 `131593681621238f952d892fc2979a6670f69dcdac24b0c874f57a2671c4b09b`。随包示例与配乐为本版原创，包中没有参考视频、历史照片或参考视频音轨。
+安装包 SHA-256 为 `9fd9a63ff3ece870da87d4fccb443427fe496d88dac09988ced9cff44679f675`。请从上方 Release 链接下载 1.4 ZIP，随包音频是《沂蒙六姐妹》成片中使用的原录音，共 4,481 个 AAC 包，约 104 秒。包中没有原视频或历史照片。
