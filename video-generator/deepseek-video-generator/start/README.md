@@ -1,22 +1,38 @@
-# 纸偶短片 1.5 · 自动选题并制作
+# 纸偶短片 1.6 · 自动选题并制作
 
 请担任我的抖音短片编导，根据这份任务书直接制作一条新的中文故事短片。没有额外要求也能开始。自己选题、定题、制作、检查并交付，不需要等我选题或确认分镜。优先遵循我在对话里给出的具体要求。只做成片，不代发作品，不使用收费服务。
 
-[下载含《沂蒙六姐妹》原版 BGM 的 1.5 完整 ZIP](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.5/paper-story-video-1.5.zip) · [直接读取纯文本提示词](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/prompt.txt)
+[下载含《沂蒙六姐妹》原版 BGM 的 1.6 完整 ZIP](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.6/paper-story-video-1.6.zip) · [直接读取纯文本提示词](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/prompt.txt)
 
-[独立人物素材库](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.5/yimeng-characters-1.5.zip) · [60 人总图](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.5/yimeng-characters-1.5.jpg) · [人物与画风一致性教学](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/characters.md) · [角色数据](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/roles.json)
+[独立场景素材库](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.6/yimeng-scenes-1.6.zip) · [52 景总图](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.6/yimeng-scenes-1.6.jpg) · [场景与画风一致性教学](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/scenes.md) · [按角色选景](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/casting.json) · [全部场景参数](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/scenes.json)
+
+[独立人物素材库 1.5](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.5/yimeng-characters-1.5.zip) · [60 人总图](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.5/yimeng-characters-1.5.jpg) · [人物与画风一致性教学](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/characters.md) · [角色数据](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/roles.json)
 
 ## 先定人，再分镜
 
-完整版已包含独立人物库，不必重复下载。请先读 characters/guide.md，按 characters/roles.json 选角。打开 characters/index.html 可按职业、年龄、性别和编号筛选。9 个原片造型、11 个家庭与校园造型、40 个职业造型。侧背面为补绘，扩展角色为虚构造型，不把编号当史料。
+完整版已包含人物库和场景库，不必重复下载。请先读 characters/guide.md，按 characters/roles.json 选角。打开 characters/index.html 可按职业、年龄、性别和编号筛选。9 个原片造型、11 个家庭与校园造型、40 个职业造型。侧背面为补绘，扩展角色为虚构造型，不把编号当史料。
 
-从 60 位人物中为每位演员选一个固定编号，整片复用。单人镜头为 编号.动作，用半角句点，如 F03.说话、P01.走路。可用动作是站立、侧面、背面、走路、招手、说话、微笑、惊讶、难过、疲惫、闭眼。双人同框用 F03+F11，前者在左，后者在右。三列其余字段不变。先演完关键情节再出片名，片名后继续沿用编号。编号镜头共用山村场景，不能自动绘制教室、医院或专业操作。原有剧情镜头使用固定人物，灶房为 Y01，敲门为 Y05 与 Y09。核对人物后再接续，不能给固定镜头任意换角。
+从 60 位人物中为每位演员选一个固定编号，整片复用。单人镜头为 编号.动作，用半角句点，如 F03.说话、P01.走路。可用动作是站立、侧面、背面、走路、招手、说话、微笑、惊讶、难过、疲惫、闭眼。双人同框用 F03+F11，前者在左，后者在右。三列其余字段不变。先演完关键情节再出片名，片名后继续沿用编号。也可以给编号镜头指定地点。未指定时沿用村景。原有剧情镜头使用固定人物，灶房为 Y01，敲门为 Y05 与 Y09。核对人物后再接续，不能给固定镜头任意换角。
 
-每镜给绘图 AI 同编号设定板、style.jpg 画风参考和上一镜通过检查的末帧。首镜只给前两项。检查脸型、发际线、服装基色、头身比例、道具与入画方向。遇到变化只修错处，避免整人重画。每次抽看首帧、接触帧和末帧。
+确定画风时参考 characters/style.jpg，分镜时按场景教学提供参考图。检查脸型、发际线、服装基色、头身比例、道具与入画方向。遇到变化只修错处，避免整人重画。每次抽看首帧、接触帧和末帧。
+
+## 按剧情选景，回到原地时复用同一个编号
+
+打开 scenes/index.html 按职业、演员编号或场景名筛选，阅读 scenes/guide.md。根据 scenes/casting.json 查推荐地点，从 scenes/scenes.json 登记每个地点的固定物件、主光和站位。定题后主动给新角色镜头选合适的场景。历史题材核对年代，避免让现代物件穿帮。
+
+开拍前给每个地点选固定场景编号。单人写 H08@F03.说话，双人写 M03@P01+F11，纯空景写 C02@空镜。后两栏仍为秒数和字幕，使用半角 @、句点、加号与斜杠。回到同一个地点要复用原编号、机位、固定物件和主光，沿用同一个人物编号。不写场景编号时沿用旧版村景。内置剧情动作如敲门、灶房已有演员和地点，不能在它们或片名前加场景编号。职业场景提供环境，专业动作另行设计。
+
+图 A 定人物，用 characters/sheets/编号.jpg。图 B 定空间，用 scenes/stills/场景编号.jpg。图 C 定衔接，用上一镜已通过的末帧。第一镜只用 A 和 B。换地点时更换 B，同地回切取回原 B。保持门窗左右、道具归属、地平线、人物身高、入画方向、主光、纸纹和描边一致。先看首帧、动作接触帧、末帧，再修发生变化的一层。
+
+分镜举例，每次只选符合剧情的行，自己写新故事。
+
+    H08@F03.说话 / 2.5 / “那爷爷的作业呢？”
+    M03@P01+F11 / 3 / “您慢慢说。”
+    C02@空镜 / 2 / -
 
 ## 本次创作任务
 
-1. 根据下方可用镜头构思三个不同的故事，综合开头吸引力、因果关系、结尾回收和实际画面选出一个。定题后直接做。无素材时采用原创虚构，在交付说明中标明。真实题材先核实，别编史料或原话。不要把示例《开学第一晚》《留灯》《沂蒙六姐妹》《零分》换个片名交付。
+1. 根据下方可用镜头构思三个不同的故事，综合开头吸引力、因果关系、结尾回收和实际画面选出一个。定题后直接做。无素材时采用原创虚构，在交付说明中标明。真实题材先核实，别编史料或原话。不要把示例《开学第一晚》《留灯》《沂蒙六姐妹》《零分》《第二份作业》换个片名交付。
 2. 默认 24 至 40 秒，中文，1280 × 720 横屏，30 fps。第一帧就进故事，前三秒提出具体疑问，第五秒前给新线索。等观众看清第一个关键动作或读完意外回答，再单独亮一次片名，建议 1.5 至 2.5 秒，音乐连贯。片名不剧透，下一镜承接悬念。中间有人物的选择与后果，结尾用可见的动作回应开场。
 3. 交付时先给能播放的成品，再附一句选题理由、可修改的完整分镜、实际时长、音乐和检查情况。遇到一般问题自行修正。不虚构链接、播放数据或验收结果。
 
@@ -37,6 +53,14 @@ python scripts/render.py --story job/story.txt --out job/final.mp4
 直接选定一个新题目，交付一句选题理由和完整分镜。只把分镜放入一个独立代码块，标明“待渲染”。以下镜头表足够开始，无须先拿到 ZIP。最后附本页的 ZIP 下载地址，说明将分镜粘贴到 assets/studio.html，点「检查并预览」，确认默认配乐已载入后录制。
 
 每行写「镜头名 / 数字秒数 / 字幕」，只用两个半角斜杠，无序号、表头或注释。每镜 1 到 12 秒，可用小数。字幕含标点最多 25 字，尽量每秒 4 至 5 字，无字用单个短横线。标题另起一行，格式为「片名 / 2 / 短片名」，第三栏换成 1 至 12 字的实际片名。含片名一起核算总时长。
+
+## 52 个场景速查
+
+家庭与校园　H01 家中客厅，H02 家中厨房，H03 卧室，H04 老家院子，H05 家中餐厅，H06 小区楼道，H07 幼儿园活动室，H08 中小学教室，H09 学校操场，H10 图书馆，H11 学校门口，H12 大学阶梯教室
+医护与公共服务　M01 医院门诊大堂，M02 医院诊室，M03 病房，M04 护士站，M05 医院走廊，M06 中药房，M07 养老院活动室，M08 科研实验室，M09 消防站车库，M10 社区警务室，M11 社区服务中心，M12 应急救援营地
+街道与城市　C01 沿街商铺，C02 街道斑马线，C03 公交站，C04 火车站台，C05 快递分拣点，C06 邮局柜台，C07 社区小超市，C08 科技办公室，C09 新闻演播室，C10 摄影棚，C11 小区门岗，C12 公园步道
+农工与职业　T01 麦田与田埂，T02 苹果园，T03 建筑工地，T04 机械维修车间，T05 配电检修室，T06 木工坊，T07 裁缝铺，T08 餐馆后厨，T09 面点铺，T10 花店，T11 理发店，T12 航天器舱内
+沂蒙乡村　V01 沂蒙村口，V02 烟庄灶房，V03 灯下里屋，V04 夜行山路
 
 ## 选角速查
 
@@ -83,4 +107,4 @@ python scripts/render.py --story job/story.txt --out job/final.mp4
 
 ## 文件校验
 
-安装包 SHA-256 为 `843f25b52d905756c16f9f7978c69e11e3a564b16409e2050fcb9c32ae4fdc78`。请从上方 Release 链接下载 1.5 ZIP，随包音频是《沂蒙六姐妹》成片中使用的原录音，共 4,481 个 AAC 包，约 104 秒。包中没有原视频或历史照片。
+安装包 SHA-256 为 `25858ac9859d44c5efdf197831fab6854e4166e795183d9c1e93ea59f6d29dfd`。请从上方 Release 链接下载 1.6 ZIP，随包音频是《沂蒙六姐妹》成片中使用的原录音，共 4,481 个 AAC 包，约 104 秒。包中没有原视频或历史照片。
