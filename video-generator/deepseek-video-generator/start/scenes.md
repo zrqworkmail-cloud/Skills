@@ -1,4 +1,4 @@
-[独立场景素材库](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.6/yimeng-scenes-1.6.zip) · [52 景总图](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.6/yimeng-scenes-1.6.jpg) · [下载含人物与场景的完整 Skill](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.6/paper-story-video-1.6.zip)
+[独立场景素材库 1.6](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.6/yimeng-scenes-1.6.zip) · [52 景总图](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.6/yimeng-scenes-1.6.jpg) · [下载含人物、场景和动作的完整 Skill](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.7/paper-story-video-1.7.zip)
 
 # 同一间教室，怎样拍到最后一镜
 
@@ -59,9 +59,9 @@ H08@F03.微笑 / 3.2 / “就写……|请家长签字|。”
 
 先看前 5 秒。第一个问题由老师抛出，小禾给出意外答案。第 5 秒到第 7 秒亮片名。病房是回忆，出院那句话交代换景原因。过街是回家途中的过渡，餐厅讲爷孙一起练字。第 22 秒回到 H08，窗和钟没有交换位置。末镜让“签字”变成小禾送给爷爷的礼物。
 
-- 单人动作可选站立、走路、招手、说话、微笑、惊讶、难过、疲惫、闭眼、侧面、背面。走路镜从左向右。表情镜是上半身近景。身高比例看全身或双人同框镜。
+- 基础单人镜头有站立、走路、招手、说话、微笑、惊讶、难过、疲惫、闭眼、侧面、背面。走路镜从左向右。表情镜是上半身近景。身高比例看全身或双人同框镜。
 - 双人镜示例 H05@F03+F11。第一个编号在左，第二个在右，两人依次做说话动作。不能写相同编号两次。不需要人就写 H05@空镜。也可以保留旧分镜 F03.说话，默认是 1.5 的村景。
-- 处于诊室不等于能自动做检查，处于厨房也不会生成切菜动作。库里没有的动作，如落笔写名字，可以像示范片一样用对话表达。必须拍清笔尖接触纸张时需再绘手部、笔与纸的动作镜头，不能把未发生的动作当作已生成内容。
+- 处于诊室不等于能自动做检查，处于厨房也不会自动生成切菜动作。在 1.7 完整版里可以使用 H05@F11.写字，笔迹只作示意。必须写出指定汉字时需另制笔画。更多动作见 actions/guide.md。
 - 可以换角色，不要把场景编号加在旧版内置剧情镜头或片名前。不能写 H08@敲门、P01.问诊 或 医院@护士。片名另占一镜，仍用「片名 / 2 / 短名」。
 
 ## 04　教另一个 AI 保持同一画风
