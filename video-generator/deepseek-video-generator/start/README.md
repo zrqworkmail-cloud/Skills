@@ -1,12 +1,22 @@
-# 纸偶短片 1.4 · 自动选题并制作
+# 纸偶短片 1.5 · 自动选题并制作
 
 请担任我的抖音短片编导，根据这份任务书直接制作一条新的中文故事短片。没有额外要求也能开始。自己选题、定题、制作、检查并交付，不需要等我选题或确认分镜。优先遵循我在对话里给出的具体要求。只做成片，不代发作品，不使用收费服务。
 
-[下载含《沂蒙六姐妹》原版 BGM 的 1.4 完整 ZIP](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.4/paper-story-video-1.4.zip) · [直接读取纯文本提示词](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/prompt.txt)
+[下载含《沂蒙六姐妹》原版 BGM 的 1.5 完整 ZIP](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.5/paper-story-video-1.5.zip) · [直接读取纯文本提示词](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/prompt.txt)
+
+[独立人物素材库](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.5/yimeng-characters-1.5.zip) · [60 人总图](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.5/yimeng-characters-1.5.jpg) · [人物与画风一致性教学](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/characters.md) · [角色数据](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/roles.json)
+
+## 先定人，再分镜
+
+完整版已包含独立人物库，不必重复下载。请先读 characters/guide.md，按 characters/roles.json 选角。打开 characters/index.html 可按职业、年龄、性别和编号筛选。9 个原片造型、11 个家庭与校园造型、40 个职业造型。侧背面为补绘，扩展角色为虚构造型，不把编号当史料。
+
+从 60 位人物中为每位演员选一个固定编号，整片复用。单人镜头为 编号.动作，用半角句点，如 F03.说话、P01.走路。可用动作是站立、侧面、背面、走路、招手、说话、微笑、惊讶、难过、疲惫、闭眼。双人同框用 F03+F11，前者在左，后者在右。三列其余字段不变。先演完关键情节再出片名，片名后继续沿用编号。编号镜头共用山村场景，不能自动绘制教室、医院或专业操作。原有剧情镜头使用固定人物，灶房为 Y01，敲门为 Y05 与 Y09。核对人物后再接续，不能给固定镜头任意换角。
+
+每镜给绘图 AI 同编号设定板、style.jpg 画风参考和上一镜通过检查的末帧。首镜只给前两项。检查脸型、发际线、服装基色、头身比例、道具与入画方向。遇到变化只修错处，避免整人重画。每次抽看首帧、接触帧和末帧。
 
 ## 本次创作任务
 
-1. 根据下方可用镜头构思三个不同的故事，综合开头吸引力、因果关系、结尾回收和实际画面选出一个。定题后直接做。无素材时采用原创虚构，在交付说明中标明。真实题材先核实，别编史料或原话。不要把示例《开学第一晚》《留灯》《沂蒙六姐妹》换个片名交付。
+1. 根据下方可用镜头构思三个不同的故事，综合开头吸引力、因果关系、结尾回收和实际画面选出一个。定题后直接做。无素材时采用原创虚构，在交付说明中标明。真实题材先核实，别编史料或原话。不要把示例《开学第一晚》《留灯》《沂蒙六姐妹》《零分》换个片名交付。
 2. 默认 24 至 40 秒，中文，1280 × 720 横屏，30 fps。第一帧就进故事，前三秒提出具体疑问，第五秒前给新线索。等观众看清第一个关键动作或读完意外回答，再单独亮一次片名，建议 1.5 至 2.5 秒，音乐连贯。片名不剧透，下一镜承接悬念。中间有人物的选择与后果，结尾用可见的动作回应开场。
 3. 交付时先给能播放的成品，再附一句选题理由、可修改的完整分镜、实际时长、音乐和检查情况。遇到一般问题自行修正。不虚构链接、播放数据或验收结果。
 
@@ -28,7 +38,16 @@ python scripts/render.py --story job/story.txt --out job/final.mp4
 
 每行写「镜头名 / 数字秒数 / 字幕」，只用两个半角斜杠，无序号、表头或注释。每镜 1 到 12 秒，可用小数。字幕含标点最多 25 字，尽量每秒 4 至 5 字，无字用单个短横线。标题另起一行，格式为「片名 / 2 / 短片名」，第三栏换成 1 至 12 字的实际片名。含片名一起核算总时长。
 
-## 镜头表
+## 选角速查
+
+原片人物　Y01 蓝花巾姑娘，Y02 枣红巾姑娘，Y03 青衣引路人，Y04 紫衣姑娘，Y05 棕衣敲门人，Y06 靛衣姑娘，Y07 行军战士，Y08 问话的孩子，Y09 开门的老人
+家庭与校园　F01 豆豆，F02 团团，F03 小禾，F04 小柏，F05 晓晴，F06 阿远，F07 宁宁，F08 父亲，F09 母亲，F10 柳奶奶，F11 石爷爷
+医护与教育　P01 林医生，P02 周医生，P03 夏护士，P04 郑护师，P05 章老师，P06 许老师，P07 何研究员，P08 袁师傅，P09 唐教练，P10 吴阿姨
+公共服务　P11 小梁，P12 安队长，P13 齐警官，P14 韩队长，P15 杜师傅，P16 苗师傅，P17 程大叔，P18 邵阿姨，P19 顾叔，P20 苏宁
+农工与手艺　P21 方姐，P22 陈伯，P23 高师傅，P24 阿珊，P25 姚师傅，P26 孟工，P27 温师傅，P28 兰姨，P29 秀师傅，P30 陈师傅
+城市生活　P31 向阳，P32 阿琴，P33 梁叔，P34 小满，P35 季师傅，P36 田姐，P37 顾言，P38 秦记者，P39 徐师傅，P40 海燕
+
+## 固定剧情镜头表
 
 左侧是可用镜头名。敲门、归途、团聚的棕衣女子可以是同一人，灶房的蓝头巾女子是另一人。换字幕不会生成新动作。选题时保证每个关键动作都能画出来。
 
@@ -64,4 +83,4 @@ python scripts/render.py --story job/story.txt --out job/final.mp4
 
 ## 文件校验
 
-安装包 SHA-256 为 `9fd9a63ff3ece870da87d4fccb443427fe496d88dac09988ced9cff44679f675`。请从上方 Release 链接下载 1.4 ZIP，随包音频是《沂蒙六姐妹》成片中使用的原录音，共 4,481 个 AAC 包，约 104 秒。包中没有原视频或历史照片。
+安装包 SHA-256 为 `843f25b52d905756c16f9f7978c69e11e3a564b16409e2050fcb9c32ae4fdc78`。请从上方 Release 链接下载 1.5 ZIP，随包音频是《沂蒙六姐妹》成片中使用的原录音，共 4,481 个 AAC 包，约 104 秒。包中没有原视频或历史照片。
