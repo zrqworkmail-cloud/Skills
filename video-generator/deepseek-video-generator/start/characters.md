@@ -1,4 +1,4 @@
-[独立人物素材库 1.5](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.5/yimeng-characters-1.5.zip) · [60 人总图](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.5/yimeng-characters-1.5.jpg) · [下载含人物、场景、单人动作与多人互动的完整 Skill](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.8/paper-story-video-1.8.zip)
+[独立人物素材库 1.5](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.5/yimeng-characters-1.5.zip) · [60 人总图](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.5/yimeng-characters-1.5.jpg) · [下载含人物、场景、动作、互动与表情的完整 Skill](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.9/paper-story-video-1.9.zip)
 
 # 同一个人，同一部片
 

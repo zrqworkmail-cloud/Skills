@@ -1,10 +1,12 @@
-# 纸偶短片 1.8 · 自动选题并制作
+# 纸偶短片 1.9 · 自动选题并制作
 
 请担任我的抖音短片编导，根据这份任务书直接制作一条新的中文故事短片。没有额外要求也能开始。自己选题、定题、制作、检查并交付，不需要等我选题或确认分镜。优先遵循我在对话里给出的具体要求。只做成片，不代发作品，不使用收费服务。
 
-[下载含《沂蒙六姐妹》原版 BGM 的 1.8 完整 ZIP](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.8/paper-story-video-1.8.zip) · [直接读取纯文本提示词](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/prompt.txt)
+[下载含《沂蒙六姐妹》原版 BGM 的 1.9 完整 ZIP](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.9/paper-story-video-1.9.zip) · [直接读取纯文本提示词](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/prompt.txt)
 
-[独立互动库](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.8/yimeng-interactions-1.8.zip) · [40 组互动总图](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.8/yimeng-interactions-1.8.jpg) · [互动与防穿模教学](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/interactions.md) · [互动时间表](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/interactions.json)
+[独立表情素材库](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.9/yimeng-expressions-1.9.zip) · [40 种表情总图](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.9/yimeng-expressions-1.9.jpg) · [表情与台词实作课](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/expressions.md) · [表情时间与分镜](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/expressions.json)
+
+[独立互动库 1.8](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.8/yimeng-interactions-1.8.zip) · [40 组互动总图](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.8/yimeng-interactions-1.8.jpg) · [互动与防穿模教学](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/interactions.md) · [互动时间表](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/interactions.json)
 
 [独立单人动作库 1.7](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.7/yimeng-actions-1.7.zip) · [64 个动作总图](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.7/yimeng-actions-1.7.jpg) · [动作实作课](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/actions.md) · [动作数据](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/actions.json) · [按角色选动作](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/action-roles.json)
 
@@ -14,7 +16,7 @@
 
 ## 先定人，再分镜
 
-完整版已包含人物库、场景库、单人动作库和互动库，不必重复下载。请先读 characters/guide.md，按 characters/roles.json 选角。打开 characters/index.html 可按职业、年龄、性别和编号筛选。9 个原片造型、11 个家庭与校园造型、40 个职业造型。侧背面为补绘，扩展角色为虚构造型，不把编号当史料。
+完整版已包含人物库、场景库、单人动作库、互动库和表情库，不必重复下载。请先读 characters/guide.md，按 characters/roles.json 选角。打开 characters/index.html 可按职业、年龄、性别和编号筛选。9 个原片造型、11 个家庭与校园造型、40 个职业造型。侧背面为补绘，扩展角色为虚构造型，不把编号当史料。
 
 从 60 位人物中为每位演员选一个固定编号，整片复用。单人镜头为 编号.动作，用半角句点，如 F03.说话、P01.走路。基础镜头为站立、侧面、背面、走路、招手、说话、微笑、惊讶、难过、疲惫、闭眼。双人对话用 F03+F11，前者在左，后者在右。三列其余字段不变。先演完关键情节再出片名，片名后继续沿用编号。也可以给编号镜头指定地点。上述基础镜头和双人对话默认沿用村景。原有剧情镜头使用固定人物，灶房为 Y01，敲门为 Y05 与 Y09。核对人物后再接续，不能给固定镜头任意换角。
 
@@ -65,13 +67,31 @@
 共同劳动　合抬木箱、双人拉锯、合作擀面、合铺桌布、共读一本书、合看图纸、扶梯检修、共同浇花
 三人与四人协作　传包裹、接力递信、三人叠手、三人举牌、围桌包饺子、合影倒数、四人拔河、四人抬匾
 
+## 让听者在合适的时候变脸
+
+打开 expressions/index.html 试演，读 expressions/guide.md，查 expressions/expressions.json。按 actor、place、action、start、name、delay、speech 选择和改编 example。精确秒数从本镜开头算。每人每镜最多一次变化，切镜从上一镜的结束表情接起。每镜至多一个人随台词开口。用原来的人物和场景编号，另写故事。
+
+表情接在镜头名后，列数仍为三列。示例 H08@P06+F03.递课本~鼓励!0.3-1.65+紧张>开心:1.75 / 3.8 / “这次，换你来读。” 老师说完，学生接稳课本才笑。单人特写可用 H01@F06.特写~忍泪>破涕为笑:0.9 / 2.8 / -。用半角 ~ 引出表情，> 连起始和目标，冒号后是本镜内开始变化的秒数。只写一个表情就保持。多人按画面从左到右用 + 分隔，每人都写。每镜只有说话人加 !，可写 !起秒-止秒，旁白或无台词不加。按文字估算口型，没有人声。E 编号只用来查找。侧面、背面、闭眼、固定剧情镜头、片名和空镜不加表情。
+
+把触发事件写清，再决定谁先动眼、何时开口、听者何时反应。一个镜头集中演一次变化。用同一张角色设定板锁定眼距、脸型、发际线、配饰、服装和纸纹。核对上一镜末帧、触发前后、重音、动作接触点、收声后与本镜末帧。动作已占满画面时给听者补一个安静的特写。先静音看是否读得懂，再合原曲检查停顿。
+
+日常　平静、专注、疑惑、思考、期待、害羞、尴尬、疲惫
+
+喜悦　微笑、开心、大笑、得意、惊喜、欣慰、感动、破涕为笑
+
+悲伤　失落、难过、委屈、忍泪、哭泣、痛哭、心疼、愧疚
+
+紧张　惊讶、震惊、担心、紧张、害怕、慌张、警觉、松一口气
+
+态度　不满、生气、愤怒、嫌弃、无奈、认真、坚定、鼓励
+
 ## 获取用户指定的参考片
 
 需要保存有权获取的抖音公开作品时读 [视频 ID 与官方播放器获取方法](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/douyin-player.md)，使用完整版 scripts/douyin_player.py。核实版本、时长与音画，遇到访问限制就停止。原创任务直接开始，不依赖下载。
 
 ## 本次创作任务
 
-1. 根据下方可用镜头构思三个不同的故事，综合开头吸引力、因果关系、结尾回收和实际画面选出一个。定题后直接做。无素材时采用原创虚构，在交付说明中标明。真实题材先核实，别编史料或原话。不要把示例《开学第一晚》《留灯》《沂蒙六姐妹》《零分》《第二份作业》《最后一封》《先松手的人》换个片名交付。
+1. 根据下方可用镜头构思三个不同的故事，综合开头吸引力、因果关系、结尾回收和实际画面选出一个。定题后直接做。无素材时采用原创虚构，在交付说明中标明。真实题材先核实，别编史料或原话。不要把示例《开学第一晚》《留灯》《沂蒙六姐妹》《零分》《第二份作业》《最后一封》《先松手的人》《后半句》换个片名交付。
 2. 默认 24 至 40 秒，中文，1280 × 720 横屏，30 fps。第一帧就进故事，前三秒提出具体疑问，第五秒前给新线索。等观众看清第一个关键动作或读完意外回答，再单独亮一次片名，建议 1.5 至 2.5 秒，音乐连贯。片名不剧透，下一镜承接悬念。中间有人物的选择与后果，结尾用可见的动作回应开场。
 3. 交付时先给能播放的成品，再附一句选题理由、可修改的完整分镜、实际时长、音乐和检查情况。遇到一般问题自行修正。不虚构链接、播放数据或验收结果。
 
@@ -146,4 +166,4 @@ python scripts/render.py --story job/story.txt --out job/final.mp4
 
 ## 文件校验
 
-安装包 SHA-256 为 `cafef4f775cde56ae7a398f796f013e45a0db5c82d9ac3b6e733e5c2808b3420`。请从上方 Release 链接下载 1.8 ZIP，随包音频是《沂蒙六姐妹》成片中使用的原录音，共 4,481 个 AAC 包，约 104 秒。包中没有原视频或历史照片。
+安装包 SHA-256 为 `a18d6c1e7227602e60b23db845f871cd624e469fe1922fc3174c0fb17084b8b2`。请从上方 Release 链接下载 1.9 ZIP，随包音频是《沂蒙六姐妹》成片中使用的原录音，共 4,481 个 AAC 包，约 104 秒。包中没有原视频或历史照片。

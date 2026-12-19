@@ -1,4 +1,4 @@
-[独立场景素材库 1.6](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.6/yimeng-scenes-1.6.zip) · [52 景总图](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.6/yimeng-scenes-1.6.jpg) · [下载含人物、场景、单人动作与多人互动的完整 Skill](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.8/paper-story-video-1.8.zip)
+[独立场景素材库 1.6](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.6/yimeng-scenes-1.6.zip) · [52 景总图](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.6/yimeng-scenes-1.6.jpg) · [下载含人物、场景、动作、互动与表情的完整 Skill](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.9/paper-story-video-1.9.zip)
 
 # 同一间教室，怎样拍到最后一镜
 

@@ -1,4 +1,4 @@
-[独立单人动作库 1.7](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.7/yimeng-actions-1.7.zip) · [64 个动作总图](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.7/yimeng-actions-1.7.jpg) · [下载含人物、场景、单人动作与多人互动的完整 Skill](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.8/paper-story-video-1.8.zip)
+[独立单人动作库 1.7](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.7/yimeng-actions-1.7.zip) · [64 个动作总图](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.7/yimeng-actions-1.7.jpg) · [下载含人物、场景、动作、互动与表情的完整 Skill](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.9/paper-story-video-1.9.zip)
 
 # 一只手怎么把故事演清楚
 
