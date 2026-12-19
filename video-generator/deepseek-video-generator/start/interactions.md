@@ -1,4 +1,4 @@
-[独立互动库 1.8](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.8/yimeng-interactions-1.8.zip) · [40 组互动总图](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.8/yimeng-interactions-1.8.jpg) · [下载含人物、场景、动作、互动与表情的完整 Skill](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.9/paper-story-video-1.9.zip)
+[独立互动库 1.8](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.8/yimeng-interactions-1.8.zip) · [40 组互动总图](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.8/yimeng-interactions-1.8.jpg) · [下载含人物、场景、动作、互动、表情和配音的完整 Skill](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v2.0/paper-story-video-2.0.zip)
 
 # 两个人怎么接稳同一本书
 
