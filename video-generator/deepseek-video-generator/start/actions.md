@@ -1,6 +1,8 @@
-[独立动作库](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.7/yimeng-actions-1.7.zip) · [64 个动作总图](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.7/yimeng-actions-1.7.jpg) · [下载含人物、场景和动作的完整 Skill](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.7/paper-story-video-1.7.zip)
+[独立单人动作库 1.7](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.7/yimeng-actions-1.7.zip) · [64 个动作总图](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.7/yimeng-actions-1.7.jpg) · [下载含人物、场景、单人动作与多人互动的完整 Skill](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.8/paper-story-video-1.8.zip)
 
 # 一只手怎么把故事演清楚
+
+两至四人互动请查完整版的 interactions/guide.md。用 H08@P06+F03.递课本 指定同一镜头里两个人实际交接一本书。
 
 沂蒙纸偶片场 1.7　·　动作实作课
 
@@ -13,7 +15,7 @@
 3. 复制分镜行，在完整版片场粘贴并试播。例子是 `H08@F03.写字 / 3.6 / 昨天，小禾替全班写了一封信。`。动作库的示范角色是石爷爷，分镜以你当前选择的小禾为准。按钮下载的预制 WebP 仍是石爷爷。换角成片要走分镜渲染。
 4. 只想拿素材时读 写字动图（包内 clips/A19.webp）。动图为 480 × 320、15 fps 透明循环预览，包含道具。片场由原画程序按 30 fps 逐帧重绘，每个新动作镜头完整演一次。动作库的 PNG 单帧为 960 × 640，六帧图为 2880 × 1280。预览含完整背景，透明素材不含背景、字幕与脚下接触影子。
 
-新增 64 个单人动作，动作编号 A01 至 A64 只用于检索。分镜写场景@人物.中文动作名，如 H08@F03.举手 / 2.5 / - 或 T08@P29.翻炒 / 3.4 / -。每镜只用一个动作，双人对话与片名不加动作后缀。职业搭配是推荐，选角要符合年代和剧情。先演关键动作再亮片名。
+可用 64 个单人动作，动作编号 A01 至 A64 只用于检索。分镜写场景@人物.中文动作名，如 H08@F03.举手 / 2.5 / - 或 T08@P29.翻炒 / 3.4 / -。每镜只用一个动作，仅对话时和片名不加动作后缀。互动另查互动表。职业搭配是推荐，选角要符合年代和剧情。先演关键动作再亮片名。
 
 ## 2　让动作有原因、有重量
 
@@ -74,7 +76,7 @@ H09@F03.捧花 / 3 / “今天，换我们送您！”
 H09@P33.鞠躬 / 3 / 这次，他没催谁签字。
 ```
 
-切镜前先问一遍上一镜的物件去了哪。示例用倒叙隔开递信和读信，不假装画出了拆信。独立动作各自有起止姿势，系统不自动把两条手臂轨迹连接起来。同人连续切换时，先对比上镜末帧、下镜首帧。若手中物件突然消失，补一个反应镜、空镜或明确交代时间变化。要看到两人真正交接物体，另绘双方接触、松手和重量转移，不能写“F03+F11.递信”。
+切镜前先问一遍上一镜的物件去了哪。示例用倒叙隔开递信和读信，不假装画出了拆信。独立动作各自有起止姿势，系统不自动把两条手臂轨迹连接起来。同人连续切换时，先对比上镜末帧、下镜首帧。若手中物件突然消失，补一个反应镜、空镜或明确交代时间变化。完整版 1.8 可直接用 C06@F03+F11.递信封。换成互动表之外的物品时，另绘双方接触、松手和重量转移。
 
 **导出验收。** 先静音看前 5 秒和结尾，再以 ¼ 速看动作接触区。暂停对比发际线、眼距、左右袖色、遮挡、道具大小和影子。最后原速连看，听片名处音乐是否跳断。保留分镜与修正前后帧。在完整版根目录运行下列命令，示例应得到 33.7 秒、1011 帧。
 

@@ -1,0 +1,1446 @@
+[
+  {
+    "id": "I01",
+    "name": "握手",
+    "cast": [
+      "P13",
+      "P18"
+    ],
+    "place": "M11",
+    "seconds": 3.2,
+    "key": 0.54,
+    "note": "身体微微前倾，握稳后上下轻晃再分开",
+    "fn": 0,
+    "group": "问候与照护",
+    "example": "M11@P13+P18.握手 / 3.2 / -",
+    "count": 2,
+    "roles": [
+      "齐警官 · 民警",
+      "邵阿姨 · 社区志愿者"
+    ],
+    "scene": "社区服务中心",
+    "frames": 96,
+    "focus": 52,
+    "holds": [
+      {
+        "first": 38,
+        "last": 38,
+        "hands": "1R"
+      },
+      {
+        "first": 39,
+        "last": 68,
+        "hands": "1R+2L"
+      },
+      {
+        "first": 69,
+        "last": 70,
+        "hands": "1R"
+      }
+    ]
+  },
+  {
+    "id": "I02",
+    "name": "击掌",
+    "cast": [
+      "F05",
+      "F06"
+    ],
+    "place": "H09",
+    "seconds": 2.4,
+    "key": 0.49,
+    "note": "两只手在最高处拍合，随后各自收回",
+    "fn": 0,
+    "group": "问候与照护",
+    "example": "H09@F05+F06.击掌 / 2.4 / -",
+    "count": 2,
+    "roles": [
+      "晓晴 · 中学生",
+      "阿远 · 中学生"
+    ],
+    "scene": "学校操场",
+    "frames": 72,
+    "focus": 36,
+    "holds": [
+      {
+        "first": 34,
+        "last": 37,
+        "hands": "1R+2L"
+      },
+      {
+        "first": 38,
+        "last": 38,
+        "hands": "2L"
+      }
+    ]
+  },
+  {
+    "id": "I03",
+    "name": "碰拳",
+    "cast": [
+      "P11",
+      "P12"
+    ],
+    "place": "M09",
+    "seconds": 2.6,
+    "key": 0.51,
+    "note": "拳面短触、停一下、沿原路线收拳",
+    "fn": 0,
+    "group": "问候与照护",
+    "example": "M09@P11+P12.碰拳 / 2.6 / -",
+    "count": 2,
+    "roles": [
+      "小梁 · 消防员",
+      "安队长 · 消防员"
+    ],
+    "scene": "消防站车库",
+    "frames": 78,
+    "focus": 40,
+    "holds": [
+      {
+        "first": 36,
+        "last": 44,
+        "hands": "1R+2L"
+      }
+    ]
+  },
+  {
+    "id": "I04",
+    "name": "牵手",
+    "cast": [
+      "F09",
+      "F03"
+    ],
+    "place": "H11",
+    "seconds": 3,
+    "key": 0.62,
+    "note": "一高一低两人牵住后再看向前方",
+    "fn": 0,
+    "group": "问候与照护",
+    "example": "H11@F09+F03.牵手 / 3 / -",
+    "count": 2,
+    "roles": [
+      "母亲 · 母亲",
+      "小禾 · 小学生"
+    ],
+    "scene": "学校门口",
+    "frames": 90,
+    "focus": 56,
+    "holds": [
+      {
+        "first": 37,
+        "last": 38,
+        "hands": "1R"
+      },
+      {
+        "first": 39,
+        "last": 90,
+        "hands": "1R+2L"
+      }
+    ]
+  },
+  {
+    "id": "I05",
+    "name": "勾小指",
+    "cast": [
+      "F03",
+      "F04"
+    ],
+    "place": "H08",
+    "seconds": 3,
+    "key": 0.55,
+    "note": "两人小指相勾，掌心之间留出间隙",
+    "fn": 0,
+    "group": "问候与照护",
+    "example": "H08@F03+F04.勾小指 / 3 / -",
+    "count": 2,
+    "roles": [
+      "小禾 · 小学生",
+      "小柏 · 小学生"
+    ],
+    "scene": "中小学教室",
+    "frames": 90,
+    "focus": 50,
+    "holds": [
+      {
+        "first": 36,
+        "last": 36,
+        "hands": "1R"
+      },
+      {
+        "first": 37,
+        "last": 64,
+        "hands": "1R+2L"
+      },
+      {
+        "first": 65,
+        "last": 66,
+        "hands": "1R"
+      }
+    ]
+  },
+  {
+    "id": "I06",
+    "name": "拥抱",
+    "cast": [
+      "F09",
+      "F05"
+    ],
+    "place": "H01",
+    "seconds": 3.8,
+    "key": 0.78,
+    "note": "各向前迈一步，后臂绕到身后，前臂分上下环抱",
+    "fn": 0,
+    "group": "问候与照护",
+    "example": "H01@F09+F05.拥抱 / 3.8 / -",
+    "count": 2,
+    "roles": [
+      "母亲 · 母亲",
+      "晓晴 · 中学生"
+    ],
+    "scene": "家中客厅",
+    "frames": 114,
+    "focus": 89,
+    "holds": [
+      {
+        "first": 49,
+        "last": 59,
+        "hands": "1R+2L"
+      },
+      {
+        "first": 60,
+        "last": 114,
+        "hands": "1L+1R+2L+2R"
+      }
+    ]
+  },
+  {
+    "id": "I07",
+    "name": "搀扶",
+    "cast": [
+      "P10",
+      "F11"
+    ],
+    "place": "M07",
+    "seconds": 3.6,
+    "key": 0.68,
+    "note": "左侧照护者先托肘和腕，右侧老人再站稳",
+    "fn": 0,
+    "group": "问候与照护",
+    "example": "M07@P10+F11.搀扶 / 3.6 / -",
+    "count": 2,
+    "roles": [
+      "吴阿姨 · 养老护理员",
+      "石爷爷 · 退休工人"
+    ],
+    "scene": "养老院活动室",
+    "frames": 108,
+    "focus": 74,
+    "holds": [
+      {
+        "first": 38,
+        "last": 108,
+        "hands": "1L+1R+2L"
+      }
+    ]
+  },
+  {
+    "id": "I08",
+    "name": "搀扶行走",
+    "cast": [
+      "F08",
+      "F10"
+    ],
+    "place": "C12",
+    "seconds": 4.4,
+    "key": 0.66,
+    "note": "接稳肘腕后一起向右走，观察承重脚",
+    "fn": 0,
+    "group": "问候与照护",
+    "example": "C12@F08+F10.搀扶行走 / 4.4 / -",
+    "count": 2,
+    "roles": [
+      "父亲 · 父亲",
+      "柳奶奶 · 退休教师"
+    ],
+    "scene": "公园步道",
+    "frames": 132,
+    "focus": 87,
+    "holds": [
+      {
+        "first": 46,
+        "last": 132,
+        "hands": "1L+1R+2L"
+      }
+    ]
+  },
+  {
+    "id": "I09",
+    "name": "轻拍肩膀",
+    "cast": [
+      "P06",
+      "F07"
+    ],
+    "place": "H12",
+    "seconds": 3,
+    "key": 0.55,
+    "note": "先靠近外侧肩头，轻抬再落下，另一人点头",
+    "fn": 0,
+    "group": "回应与陪伴",
+    "example": "H12@P06+F07.轻拍肩膀 / 3 / -",
+    "count": 2,
+    "roles": [
+      "许老师 · 教师",
+      "宁宁 · 大学生"
+    ],
+    "scene": "大学阶梯教室",
+    "frames": 90,
+    "focus": 50,
+    "holds": [
+      {
+        "first": 36,
+        "last": 66,
+        "hands": "1R"
+      }
+    ]
+  },
+  {
+    "id": "I10",
+    "name": "相互鞠躬",
+    "cast": [
+      "P05",
+      "F06"
+    ],
+    "place": "H11",
+    "seconds": 3.4,
+    "key": 0.46,
+    "note": "左边先行礼，右边稍迟回礼",
+    "fn": 0,
+    "group": "回应与陪伴",
+    "example": "H11@P05+F06.相互鞠躬 / 3.4 / -",
+    "count": 2,
+    "roles": [
+      "章老师 · 教师",
+      "阿远 · 中学生"
+    ],
+    "scene": "学校门口",
+    "frames": 102,
+    "focus": 47,
+    "holds": []
+  },
+  {
+    "id": "I11",
+    "name": "拉人起身",
+    "cast": [
+      "Y01",
+      "Y02"
+    ],
+    "place": "V04",
+    "seconds": 3.8,
+    "key": 0.56,
+    "note": "两手先扣牢，左边后倾，右边再屈伸起身",
+    "fn": 0,
+    "group": "回应与陪伴",
+    "example": "V04@Y01+Y02.拉人起身 / 3.8 / -",
+    "count": 2,
+    "roles": [
+      "蓝花巾姑娘 · 支前队员",
+      "枣红巾姑娘 · 支前队员"
+    ],
+    "scene": "夜行山路",
+    "frames": 114,
+    "focus": 64,
+    "holds": [
+      {
+        "first": 35,
+        "last": 94,
+        "hands": "1R+2L"
+      }
+    ]
+  },
+  {
+    "id": "I12",
+    "name": "整理衣领",
+    "cast": [
+      "F08",
+      "F04"
+    ],
+    "place": "H06",
+    "seconds": 3.2,
+    "key": 0.55,
+    "note": "扶住靠近自己的衣领边，顺好再收手",
+    "fn": 0,
+    "group": "回应与陪伴",
+    "example": "H06@F08+F04.整理衣领 / 3.2 / -",
+    "count": 2,
+    "roles": [
+      "父亲 · 父亲",
+      "小柏 · 小学生"
+    ],
+    "scene": "小区楼道",
+    "frames": 96,
+    "focus": 53,
+    "holds": [
+      {
+        "first": 38,
+        "last": 70,
+        "hands": "1R"
+      }
+    ]
+  },
+  {
+    "id": "I13",
+    "name": "并肩鼓掌",
+    "cast": [
+      "F07",
+      "F09"
+    ],
+    "place": "H09",
+    "seconds": 3.3,
+    "key": 0.47,
+    "note": "拍手略错开，避免两人完全同步",
+    "fn": 0,
+    "group": "回应与陪伴",
+    "example": "H09@F07+F09.并肩鼓掌 / 3.3 / -",
+    "count": 2,
+    "roles": [
+      "宁宁 · 大学生",
+      "母亲 · 母亲"
+    ],
+    "scene": "学校操场",
+    "frames": 99,
+    "focus": 47,
+    "holds": [
+      {
+        "first": 25,
+        "last": 36,
+        "hands": "1L+1R"
+      },
+      {
+        "first": 37,
+        "last": 69,
+        "hands": "1L+1R+2L+2R"
+      },
+      {
+        "first": 70,
+        "last": 79,
+        "hands": "2L+2R"
+      }
+    ]
+  },
+  {
+    "id": "I14",
+    "name": "互相挥手",
+    "cast": [
+      "Y05",
+      "Y09"
+    ],
+    "place": "V01",
+    "seconds": 3,
+    "key": 0.54,
+    "note": "出发的人举手，送行的人慢半拍回应",
+    "fn": 0,
+    "group": "回应与陪伴",
+    "example": "V01@Y05+Y09.互相挥手 / 3 / -",
+    "count": 2,
+    "roles": [
+      "棕衣敲门人 · 支前队员",
+      "开门的老人 · 村中老人"
+    ],
+    "scene": "沂蒙村口",
+    "frames": 90,
+    "focus": 49,
+    "holds": [
+      {
+        "first": 23,
+        "last": 33,
+        "hands": "1R"
+      },
+      {
+        "first": 34,
+        "last": 63,
+        "hands": "1R+2L"
+      },
+      {
+        "first": 64,
+        "last": 72,
+        "hands": "2L"
+      }
+    ]
+  },
+  {
+    "id": "I15",
+    "name": "双人比心",
+    "cast": [
+      "F05",
+      "F07"
+    ],
+    "place": "C12",
+    "seconds": 3.1,
+    "key": 0.56,
+    "note": "手靠在一起后才出现小红心",
+    "fn": 0,
+    "group": "回应与陪伴",
+    "example": "C12@F05+F07.双人比心 / 3.1 / -",
+    "count": 2,
+    "roles": [
+      "晓晴 · 中学生",
+      "宁宁 · 大学生"
+    ],
+    "scene": "公园步道",
+    "frames": 93,
+    "focus": 53,
+    "holds": [
+      {
+        "first": 37,
+        "last": 37,
+        "hands": "1R"
+      },
+      {
+        "first": 38,
+        "last": 66,
+        "hands": "1R+2L"
+      },
+      {
+        "first": 67,
+        "last": 68,
+        "hands": "1R"
+      }
+    ]
+  },
+  {
+    "id": "I16",
+    "name": "共撑一把伞",
+    "cast": [
+      "F08",
+      "F09"
+    ],
+    "place": "C03",
+    "seconds": 3.6,
+    "key": 0.72,
+    "note": "左人先抬伞，另一人从下方握住伞柄",
+    "fn": 0,
+    "group": "回应与陪伴",
+    "example": "C03@F08+F09.共撑一把伞 / 3.6 / -",
+    "count": 2,
+    "roles": [
+      "父亲 · 父亲",
+      "母亲 · 母亲"
+    ],
+    "scene": "公交站",
+    "frames": 108,
+    "focus": 78,
+    "holds": [
+      {
+        "first": 1,
+        "last": 52,
+        "hands": "1R"
+      },
+      {
+        "first": 53,
+        "last": 108,
+        "hands": "1R+2L"
+      }
+    ]
+  },
+  {
+    "id": "I17",
+    "name": "递信封",
+    "cast": [
+      "P33",
+      "F10"
+    ],
+    "place": "C06",
+    "seconds": 3.6,
+    "key": 0.53,
+    "note": "信封只有一只，接牢另一侧后送信人才松手",
+    "fn": 1,
+    "group": "递物交接",
+    "example": "C06@P33+F10.递信封 / 3.6 / -",
+    "count": 2,
+    "roles": [
+      "梁叔 · 邮递员",
+      "柳奶奶 · 退休教师"
+    ],
+    "scene": "邮局柜台",
+    "frames": 108,
+    "focus": 58,
+    "holds": [
+      {
+        "first": 1,
+        "last": 49,
+        "hands": "1R"
+      },
+      {
+        "first": 50,
+        "last": 64,
+        "hands": "1R+2L"
+      },
+      {
+        "first": 65,
+        "last": 108,
+        "hands": "2L"
+      }
+    ]
+  },
+  {
+    "id": "I18",
+    "name": "递水杯",
+    "cast": [
+      "P03",
+      "F11"
+    ],
+    "place": "M03",
+    "seconds": 3.8,
+    "key": 0.53,
+    "note": "一人托杯，一人接稳，杯口始终朝上",
+    "fn": 1,
+    "group": "递物交接",
+    "example": "M03@P03+F11.递水杯 / 3.8 / -",
+    "count": 2,
+    "roles": [
+      "夏护士 · 护士",
+      "石爷爷 · 退休工人"
+    ],
+    "scene": "病房",
+    "frames": 114,
+    "focus": 61,
+    "holds": [
+      {
+        "first": 1,
+        "last": 52,
+        "hands": "1R"
+      },
+      {
+        "first": 53,
+        "last": 73,
+        "hands": "1R+2L"
+      },
+      {
+        "first": 74,
+        "last": 114,
+        "hands": "2L"
+      }
+    ]
+  },
+  {
+    "id": "I19",
+    "name": "递课本",
+    "cast": [
+      "P06",
+      "F03"
+    ],
+    "place": "H08",
+    "seconds": 3.8,
+    "key": 0.53,
+    "note": "送书人放低课本，小学生接稳再收回",
+    "fn": 1,
+    "group": "递物交接",
+    "example": "H08@P06+F03.递课本 / 3.8 / -",
+    "count": 2,
+    "roles": [
+      "许老师 · 教师",
+      "小禾 · 小学生"
+    ],
+    "scene": "中小学教室",
+    "frames": 114,
+    "focus": 61,
+    "holds": [
+      {
+        "first": 1,
+        "last": 49,
+        "hands": "1R"
+      },
+      {
+        "first": 50,
+        "last": 69,
+        "hands": "1R+2L"
+      },
+      {
+        "first": 70,
+        "last": 114,
+        "hands": "2L"
+      }
+    ]
+  },
+  {
+    "id": "I20",
+    "name": "递花束",
+    "cast": [
+      "F03",
+      "P06"
+    ],
+    "place": "H11",
+    "seconds": 4,
+    "key": 0.53,
+    "note": "花朝上，分别托住花束两侧",
+    "fn": 1,
+    "group": "递物交接",
+    "example": "H11@F03+P06.递花束 / 4 / -",
+    "count": 2,
+    "roles": [
+      "小禾 · 小学生",
+      "许老师 · 教师"
+    ],
+    "scene": "学校门口",
+    "frames": 120,
+    "focus": 64,
+    "holds": [
+      {
+        "first": 1,
+        "last": 54,
+        "hands": "1R"
+      },
+      {
+        "first": 55,
+        "last": 75,
+        "hands": "1R+2L"
+      },
+      {
+        "first": 76,
+        "last": 120,
+        "hands": "2L"
+      }
+    ]
+  },
+  {
+    "id": "I21",
+    "name": "递药袋",
+    "cast": [
+      "P08",
+      "F10"
+    ],
+    "place": "M06",
+    "seconds": 3.6,
+    "key": 0.53,
+    "note": "认准提手，接住后袋身稍后跟上",
+    "fn": 1,
+    "group": "递物交接",
+    "example": "M06@P08+F10.递药袋 / 3.6 / -",
+    "count": 2,
+    "roles": [
+      "袁师傅 · 中医师",
+      "柳奶奶 · 退休教师"
+    ],
+    "scene": "中药房",
+    "frames": 108,
+    "focus": 58,
+    "holds": [
+      {
+        "first": 1,
+        "last": 51,
+        "hands": "1R"
+      },
+      {
+        "first": 52,
+        "last": 65,
+        "hands": "1R+2L"
+      },
+      {
+        "first": 66,
+        "last": 108,
+        "hands": "2L"
+      }
+    ]
+  },
+  {
+    "id": "I22",
+    "name": "递餐盒",
+    "cast": [
+      "P31",
+      "F07"
+    ],
+    "place": "C01",
+    "seconds": 3.8,
+    "key": 0.53,
+    "note": "从两端托住餐盒，松手前让盒底保持水平",
+    "fn": 1,
+    "group": "递物交接",
+    "example": "C01@P31+F07.递餐盒 / 3.8 / -",
+    "count": 2,
+    "roles": [
+      "向阳 · 外卖骑手",
+      "宁宁 · 大学生"
+    ],
+    "scene": "沿街商铺",
+    "frames": 114,
+    "focus": 61,
+    "holds": [
+      {
+        "first": 1,
+        "last": 48,
+        "hands": "1R"
+      },
+      {
+        "first": 49,
+        "last": 74,
+        "hands": "1R+2L"
+      },
+      {
+        "first": 75,
+        "last": 114,
+        "hands": "2L"
+      }
+    ]
+  },
+  {
+    "id": "I23",
+    "name": "递工具",
+    "cast": [
+      "P26",
+      "P23"
+    ],
+    "place": "T04",
+    "seconds": 3.6,
+    "key": 0.53,
+    "note": "工具在两侧握点之间移动，不画第二把",
+    "fn": 1,
+    "group": "递物交接",
+    "example": "T04@P26+P23.递工具 / 3.6 / -",
+    "count": 2,
+    "roles": [
+      "孟工 · 机械维修工",
+      "高师傅 · 建筑工"
+    ],
+    "scene": "机械维修车间",
+    "frames": 108,
+    "focus": 58,
+    "holds": [
+      {
+        "first": 1,
+        "last": 50,
+        "hands": "1R"
+      },
+      {
+        "first": 51,
+        "last": 65,
+        "hands": "1R+2L"
+      },
+      {
+        "first": 66,
+        "last": 108,
+        "hands": "2L"
+      }
+    ]
+  },
+  {
+    "id": "I24",
+    "name": "递奖状",
+    "cast": [
+      "P05",
+      "F05"
+    ],
+    "place": "H09",
+    "seconds": 4,
+    "key": 0.53,
+    "note": "两人短暂停住展示奖状再收回",
+    "fn": 1,
+    "group": "递物交接",
+    "example": "H09@P05+F05.递奖状 / 4 / -",
+    "count": 2,
+    "roles": [
+      "章老师 · 教师",
+      "晓晴 · 中学生"
+    ],
+    "scene": "学校操场",
+    "frames": 120,
+    "focus": 64,
+    "holds": [
+      {
+        "first": 1,
+        "last": 53,
+        "hands": "1R"
+      },
+      {
+        "first": 54,
+        "last": 77,
+        "hands": "1R+2L"
+      },
+      {
+        "first": 78,
+        "last": 120,
+        "hands": "2L"
+      }
+    ]
+  },
+  {
+    "id": "I25",
+    "name": "合抬木箱",
+    "cast": [
+      "P32",
+      "P31"
+    ],
+    "place": "C05",
+    "seconds": 4,
+    "key": 0.6,
+    "note": "一起屈膝再提起，箱体下沿对齐两人的手",
+    "fn": 2,
+    "group": "共同劳动",
+    "example": "C05@P32+P31.合抬木箱 / 4 / -",
+    "count": 2,
+    "roles": [
+      "阿琴 · 快递员",
+      "向阳 · 外卖骑手"
+    ],
+    "scene": "快递分拣点",
+    "frames": 120,
+    "focus": 72,
+    "holds": [
+      {
+        "first": 1,
+        "last": 120,
+        "hands": "1L+1R+2L+2R"
+      }
+    ]
+  },
+  {
+    "id": "I26",
+    "name": "双人拉锯",
+    "cast": [
+      "P27",
+      "P26"
+    ],
+    "place": "T06",
+    "seconds": 4,
+    "key": 0.4,
+    "note": "一推一拉，锯片在一条线上运动",
+    "fn": 2,
+    "group": "共同劳动",
+    "example": "T06@P27+P26.双人拉锯 / 4 / -",
+    "count": 2,
+    "roles": [
+      "温师傅 · 木匠",
+      "孟工 · 机械维修工"
+    ],
+    "scene": "木工坊",
+    "frames": 120,
+    "focus": 49,
+    "holds": [
+      {
+        "first": 1,
+        "last": 120,
+        "hands": "1R+2L"
+      }
+    ]
+  },
+  {
+    "id": "I27",
+    "name": "合作擀面",
+    "cast": [
+      "P30",
+      "P29"
+    ],
+    "place": "T09",
+    "seconds": 4,
+    "key": 0.42,
+    "note": "同步照看面团与擀面杖，手部避开彼此",
+    "fn": 2,
+    "group": "共同劳动",
+    "example": "T09@P30+P29.合作擀面 / 4 / -",
+    "count": 2,
+    "roles": [
+      "陈师傅 · 面点师",
+      "秀师傅 · 厨师"
+    ],
+    "scene": "面点铺",
+    "frames": 120,
+    "focus": 51,
+    "holds": [
+      {
+        "first": 1,
+        "last": 120,
+        "hands": "1R+2L"
+      }
+    ]
+  },
+  {
+    "id": "I28",
+    "name": "合铺桌布",
+    "cast": [
+      "F08",
+      "F09"
+    ],
+    "place": "H05",
+    "seconds": 4,
+    "key": 0.44,
+    "note": "两人各拉一头再抚平布面",
+    "fn": 2,
+    "group": "共同劳动",
+    "example": "H05@F08+F09.合铺桌布 / 4 / -",
+    "count": 2,
+    "roles": [
+      "父亲 · 父亲",
+      "母亲 · 母亲"
+    ],
+    "scene": "家中餐厅",
+    "frames": 120,
+    "focus": 53,
+    "holds": [
+      {
+        "first": 1,
+        "last": 120,
+        "hands": "1R+2L"
+      }
+    ]
+  },
+  {
+    "id": "I29",
+    "name": "共读一本书",
+    "cast": [
+      "F10",
+      "F03"
+    ],
+    "place": "H10",
+    "seconds": 4,
+    "key": 0.4,
+    "note": "两人视线朝书页，书的装订边保持稳定",
+    "fn": 2,
+    "group": "共同劳动",
+    "example": "H10@F10+F03.共读一本书 / 4 / -",
+    "count": 2,
+    "roles": [
+      "柳奶奶 · 退休教师",
+      "小禾 · 小学生"
+    ],
+    "scene": "图书馆",
+    "frames": 120,
+    "focus": 49,
+    "holds": [
+      {
+        "first": 1,
+        "last": 120,
+        "hands": "1R+2L"
+      }
+    ]
+  },
+  {
+    "id": "I30",
+    "name": "合看图纸",
+    "cast": [
+      "P24",
+      "P23"
+    ],
+    "place": "T03",
+    "seconds": 4,
+    "key": 0.63,
+    "note": "一人指示，另一人跟随图面查看",
+    "fn": 2,
+    "group": "共同劳动",
+    "example": "T03@P24+P23.合看图纸 / 4 / -",
+    "count": 2,
+    "roles": [
+      "阿珊 · 工程师",
+      "高师傅 · 建筑工"
+    ],
+    "scene": "建筑工地",
+    "frames": 120,
+    "focus": 76,
+    "holds": [
+      {
+        "first": 1,
+        "last": 120,
+        "hands": "1R+2L"
+      }
+    ]
+  },
+  {
+    "id": "I31",
+    "name": "扶梯检修",
+    "cast": [
+      "P25",
+      "P26"
+    ],
+    "place": "T05",
+    "seconds": 4,
+    "key": 0.5,
+    "note": "一人固定梯架，一人检查连接件",
+    "fn": 2,
+    "group": "共同劳动",
+    "example": "T05@P25+P26.扶梯检修 / 4 / -",
+    "count": 2,
+    "roles": [
+      "姚师傅 · 电工",
+      "孟工 · 机械维修工"
+    ],
+    "scene": "配电检修室",
+    "frames": 120,
+    "focus": 61,
+    "holds": [
+      {
+        "first": 1,
+        "last": 120,
+        "hands": "1R+2L"
+      }
+    ]
+  },
+  {
+    "id": "I32",
+    "name": "共同浇花",
+    "cast": [
+      "F09",
+      "F03"
+    ],
+    "place": "H04",
+    "seconds": 4,
+    "key": 0.52,
+    "note": "左边倾壶，右边扶住花茎，水落在盆里",
+    "fn": 2,
+    "group": "共同劳动",
+    "example": "H04@F09+F03.共同浇花 / 4 / -",
+    "count": 2,
+    "roles": [
+      "母亲 · 母亲",
+      "小禾 · 小学生"
+    ],
+    "scene": "老家院子",
+    "frames": 120,
+    "focus": 63,
+    "holds": [
+      {
+        "first": 1,
+        "last": 120,
+        "hands": "1R+2L"
+      }
+    ]
+  },
+  {
+    "id": "I33",
+    "name": "传包裹",
+    "cast": [
+      "P31",
+      "P32",
+      "P33"
+    ],
+    "place": "C05",
+    "seconds": 5.2,
+    "key": 0.257,
+    "note": "先左中、再中右传递，包裹始终只有一件",
+    "fn": 3,
+    "group": "三人与四人协作",
+    "example": "C05@P31+P32+P33.传包裹 / 5.2 / -",
+    "count": 3,
+    "roles": [
+      "向阳 · 外卖骑手",
+      "阿琴 · 快递员",
+      "梁叔 · 邮递员"
+    ],
+    "scene": "快递分拣点",
+    "frames": 156,
+    "focus": 41,
+    "holds": [
+      {
+        "first": 1,
+        "last": 35,
+        "hands": "1R"
+      },
+      {
+        "first": 36,
+        "last": 47,
+        "hands": "1R+2L"
+      },
+      {
+        "first": 48,
+        "last": 70,
+        "hands": "2L"
+      },
+      {
+        "first": 71,
+        "last": 81,
+        "hands": "2L+2R"
+      },
+      {
+        "first": 82,
+        "last": 114,
+        "hands": "2R"
+      },
+      {
+        "first": 115,
+        "last": 126,
+        "hands": "2R+3L"
+      },
+      {
+        "first": 127,
+        "last": 156,
+        "hands": "3L"
+      }
+    ]
+  },
+  {
+    "id": "I34",
+    "name": "接力递信",
+    "cast": [
+      "Y01",
+      "Y03",
+      "Y07"
+    ],
+    "place": "V01",
+    "seconds": 4.8,
+    "key": 0.257,
+    "note": "中间人接稳信封，转交右侧时再松开",
+    "fn": 3,
+    "group": "三人与四人协作",
+    "example": "V01@Y01+Y03+Y07.接力递信 / 4.8 / -",
+    "count": 3,
+    "roles": [
+      "蓝花巾姑娘 · 支前队员",
+      "青衣引路人 · 引路人",
+      "行军战士 · 战士"
+    ],
+    "scene": "沂蒙村口",
+    "frames": 144,
+    "focus": 38,
+    "holds": [
+      {
+        "first": 1,
+        "last": 32,
+        "hands": "1R"
+      },
+      {
+        "first": 33,
+        "last": 43,
+        "hands": "1R+2L"
+      },
+      {
+        "first": 44,
+        "last": 65,
+        "hands": "2L"
+      },
+      {
+        "first": 66,
+        "last": 75,
+        "hands": "2L+2R"
+      },
+      {
+        "first": 76,
+        "last": 105,
+        "hands": "2R"
+      },
+      {
+        "first": 106,
+        "last": 116,
+        "hands": "2R+3L"
+      },
+      {
+        "first": 117,
+        "last": 144,
+        "hands": "3L"
+      }
+    ]
+  },
+  {
+    "id": "I35",
+    "name": "三人叠手",
+    "cast": [
+      "P11",
+      "P12",
+      "P20"
+    ],
+    "place": "M12",
+    "seconds": 3.6,
+    "key": 0.66,
+    "note": "一只手先到，另两只手分层落下",
+    "fn": 3,
+    "group": "三人与四人协作",
+    "example": "M12@P11+P12+P20.三人叠手 / 3.6 / -",
+    "count": 3,
+    "roles": [
+      "小梁 · 消防员",
+      "安队长 · 消防员",
+      "苏宁 · 救援队员"
+    ],
+    "scene": "应急救援营地",
+    "frames": 108,
+    "focus": 72,
+    "holds": [
+      {
+        "first": 30,
+        "last": 50,
+        "hands": "2R"
+      },
+      {
+        "first": 51,
+        "last": 67,
+        "hands": "1R+2R"
+      },
+      {
+        "first": 68,
+        "last": 108,
+        "hands": "1R+2R+3L"
+      }
+    ]
+  },
+  {
+    "id": "I36",
+    "name": "三人举牌",
+    "cast": [
+      "F05",
+      "F06",
+      "F07"
+    ],
+    "place": "H09",
+    "seconds": 3.6,
+    "key": 0.62,
+    "note": "分工举起标牌，避免遮住脸",
+    "fn": 3,
+    "group": "三人与四人协作",
+    "example": "H09@F05+F06+F07.三人举牌 / 3.6 / -",
+    "count": 3,
+    "roles": [
+      "晓晴 · 中学生",
+      "阿远 · 中学生",
+      "宁宁 · 大学生"
+    ],
+    "scene": "学校操场",
+    "frames": 108,
+    "focus": 67,
+    "holds": [
+      {
+        "first": 1,
+        "last": 108,
+        "hands": "1L+1R+2L+2R+3L+3R"
+      }
+    ]
+  },
+  {
+    "id": "I37",
+    "name": "围桌包饺子",
+    "cast": [
+      "F10",
+      "F08",
+      "F09"
+    ],
+    "place": "H05",
+    "seconds": 4.2,
+    "key": 0.55,
+    "note": "一桌人各做一段工序，动作快慢不同",
+    "fn": 3,
+    "group": "三人与四人协作",
+    "example": "H05@F10+F08+F09.围桌包饺子 / 4.2 / -",
+    "count": 3,
+    "roles": [
+      "柳奶奶 · 退休教师",
+      "父亲 · 父亲",
+      "母亲 · 母亲"
+    ],
+    "scene": "家中餐厅",
+    "frames": 126,
+    "focus": 70,
+    "holds": [
+      {
+        "first": 1,
+        "last": 126,
+        "hands": "1L+1R+2L+2R+3L+3R"
+      }
+    ]
+  },
+  {
+    "id": "I38",
+    "name": "合影倒数",
+    "cast": [
+      "F08",
+      "F03",
+      "F09"
+    ],
+    "place": "C12",
+    "seconds": 3.8,
+    "key": 0.7,
+    "note": "中间人带节奏，左右两人看向镜头",
+    "fn": 3,
+    "group": "三人与四人协作",
+    "example": "C12@F08+F03+F09.合影倒数 / 3.8 / -",
+    "count": 3,
+    "roles": [
+      "父亲 · 父亲",
+      "小禾 · 小学生",
+      "母亲 · 母亲"
+    ],
+    "scene": "公园步道",
+    "frames": 114,
+    "focus": 80,
+    "holds": [
+      {
+        "first": 44,
+        "last": 56,
+        "hands": "1L"
+      },
+      {
+        "first": 57,
+        "last": 68,
+        "hands": "1L+2R"
+      },
+      {
+        "first": 69,
+        "last": 114,
+        "hands": "1L+2R+3R"
+      }
+    ]
+  },
+  {
+    "id": "I39",
+    "name": "四人拔河",
+    "cast": [
+      "F05",
+      "F06",
+      "F07",
+      "P09"
+    ],
+    "place": "H09",
+    "seconds": 4.4,
+    "key": 0.67,
+    "note": "两组向相反方向用力，绳子不能断开",
+    "fn": 3,
+    "group": "三人与四人协作",
+    "example": "H09@F05+F06+F07+P09.四人拔河 / 4.4 / -",
+    "count": 4,
+    "roles": [
+      "晓晴 · 中学生",
+      "阿远 · 中学生",
+      "宁宁 · 大学生",
+      "唐教练 · 体育教练"
+    ],
+    "scene": "学校操场",
+    "frames": 132,
+    "focus": 89,
+    "holds": [
+      {
+        "first": 1,
+        "last": 132,
+        "hands": "1L+1R+2L+2R+3L+3R+4L+4R"
+      }
+    ]
+  },
+  {
+    "id": "I40",
+    "name": "四人抬匾",
+    "cast": [
+      "Y01",
+      "Y02",
+      "Y03",
+      "Y04"
+    ],
+    "place": "V01",
+    "seconds": 4.2,
+    "key": 0.62,
+    "note": "四人从低处抬起，保持匾额两端平衡",
+    "fn": 3,
+    "group": "三人与四人协作",
+    "example": "V01@Y01+Y02+Y03+Y04.四人抬匾 / 4.2 / -",
+    "count": 4,
+    "roles": [
+      "蓝花巾姑娘 · 支前队员",
+      "枣红巾姑娘 · 支前队员",
+      "青衣引路人 · 引路人",
+      "紫衣姑娘 · 支前队员"
+    ],
+    "scene": "沂蒙村口",
+    "frames": 126,
+    "focus": 79,
+    "holds": [
+      {
+        "first": 1,
+        "last": 126,
+        "hands": "1L+1R+2L+2R+3L+3R+4L+4R"
+      }
+    ]
+  }
+]

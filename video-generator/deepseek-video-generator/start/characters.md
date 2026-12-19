@@ -1,6 +1,8 @@
-[独立人物素材库 1.5](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.5/yimeng-characters-1.5.zip) · [60 人总图](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.5/yimeng-characters-1.5.jpg) · [下载含人物、场景和动作的完整 Skill](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.7/paper-story-video-1.7.zip)
+[独立人物素材库 1.5](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.5/yimeng-characters-1.5.zip) · [60 人总图](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.5/yimeng-characters-1.5.jpg) · [下载含人物、场景、单人动作与多人互动的完整 Skill](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.8/paper-story-video-1.8.zip)
 
 # 同一个人，同一部片
+
+两至四人互动请查完整版的 interactions/guide.md。用 H08@P06+F03.递课本 指定同一镜头里两个人实际交接一本书。
 
 《沂蒙六姐妹》纸偶人物素材库 · 1.6
 
@@ -48,7 +50,7 @@ F03+F11 / 3 / “可您上个月，明明有十七个！”
 
 前 5 秒先问再答。母题是对“零分”的误解。第 5 到 7 秒才出片名，第 7 秒回到左小禾、右爷爷的同框。先试播前五秒，再连看片名，确认两人没有变脸，才把 完整的虚构故事（包内 example.txt） 放进去。全片 9 镜，24.5 秒，30 fps 时为 735 帧。
 
-- 单人镜用半角句点，例如 P01.说话。基础动作有站立、走路、招手、说话、微笑、惊讶、难过、疲惫、闭眼、侧面、背面。双人镜用半角加号，例如 P01+F03，编号依次对应左、右，两人不能相同。表情镜头为近景，走路等动作为全身。双人镜是两人对话的表演示意，台词靠字幕表达，不生成配音或口型同步。
+- 单人镜用半角句点，例如 P01.说话。基础动作有站立、走路、招手、说话、微笑、惊讶、难过、疲惫、闭眼、侧面、背面。双人对话用半角加号，例如 P01+F03，编号依次对应左、右，两人不能相同。表情镜头为近景，走路等动作为全身。仅用加号是两人对话的表演示意，台词靠字幕表达，不生成配音或口型同步。
 - 编号镜头可通过场景编号切换地点。示例 H08@F03.说话 表示在教室里拍小禾，M03@P01+F11 表示病房双人镜头。未写场景时用旧版村景。详见 scenes/guide.md。原有“灶房”“敲门”等剧情镜头使用固定角色，不能直接加编号改变演员。职业动作在完整版的 actions/index.html 试演，未收录的特殊动作再按设定板另制。不要写 P01.问诊 这种不存在的镜头。
 - 原片衔接例子。Y01 对应蓝花巾灶前女子，Y05 对应棕衣敲门人，Y09 对应开门老人，Y07 是战士，Y08 是问话的孩子。Y01 与 Y05 都有四瓣花，区别在蓝与棕、侧结与辫子。Y03 和 Y06 用细发带。原工程个别镜头会整体转向，新增素材保持统一基准视角。
 
