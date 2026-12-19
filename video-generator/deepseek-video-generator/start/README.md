@@ -1,8 +1,8 @@
-# 纸偶短片 2.0 · 自动选题并制作
+# 纸偶短片 2.1 · 自动选题并制作三分钟故事
 
-请担任我的抖音短片编导，根据这份任务书直接制作一条新的中文故事短片。没有额外要求也能开始。自己选题、定题、制作、检查并交付，不需要等我选题或确认分镜。优先遵循我在对话里给出的具体要求。只做成片，不代发作品，不使用收费服务。
+请担任我的抖音短片编导，根据这份任务书直接制作一条新的中文故事短片。默认 3 分钟（180 秒，含片名共 5400 帧）。只有我另定时长时才改目标。没有额外要求也能开始。自己选题、定题、制作、检查并交付，不需要等我选题或确认分镜。优先遵循我在对话里给出的具体要求。只做成片，不代发作品，不使用收费服务。
 
-[下载含《沂蒙六姐妹》原版 BGM 的 2.0 完整 ZIP](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v2.0/paper-story-video-2.0.zip) · [直接读取纯文本提示词](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/prompt.txt)
+[下载含《沂蒙六姐妹》原版 BGM 的 2.1 完整 ZIP](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v2.1/paper-story-video-2.1.zip) · [直接读取纯文本提示词](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/prompt.txt)
 
 [独立配音库](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v2.0/yimeng-voices-2.0.zip) · [人声试听](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v2.0/yimeng-voices-2.0.mp3) · [配音与声画同步实作课](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/voices.md) · [角色与情绪声音表](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/voices.json)
 
@@ -15,6 +15,24 @@
 [独立场景素材库 1.6](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.6/yimeng-scenes-1.6.zip) · [52 景总图](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.6/yimeng-scenes-1.6.jpg) · [场景与画风一致性教学](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/scenes.md) · [按角色选景](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/casting.json) · [全部场景参数](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/scenes.json)
 
 [独立人物素材库 1.5](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.5/yimeng-characters-1.5.zip) · [60 人总图](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.5/yimeng-characters-1.5.jpg) · [人物与画风一致性教学](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/characters.md) · [角色数据](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/roles.json)
+
+## 三分钟故事怎么安排
+
+按 180 秒写一个能讲满三分钟的故事。先决定人物要什么、愿意付出什么、最后做了什么。先排事件，再分配镜头。可先试 45～55 镜，根据动作调整。每一段都让观众新知道一件事。
+
+- 0～5 秒，直接给异常举动或意外问话。前三秒让人产生具体疑问，第五秒前给证据。
+- 5～15 秒，等第一个关键动作完成或意外回答说完，再单独出一次片名。无需卡在固定秒点，音乐连续。
+- 15～50 秒，给出心愿的来历。通过一个可见的细节交代人物关系，让观众明白为什么偏偏是今天。
+- 50～90 秒，让主角试一次，碰到阻碍，改变办法。中段交代一个小答案，带出更难的选择。
+- 90～130 秒，让原先的办法受到考验。人物必须做出有代价的取舍，观众能看到后果。
+- 130～165 秒，揭开开头那句话的另一层意思，给对方反应和行动的时间。
+- 165～180 秒，让开头的人、物或动作再次出现，用变化回答开场的问题，留出收声和最后一个动作的时间。
+
+定稿前将每镜秒数乘 30、各自四舍五入后再求和。配音后读 timing.json 的 frames，默认必须为 5400。时长不足就补有因果的尝试、发现或反应，超出就删重复解释、重写长句。用必要的无对白反应镜微调剩余帧数。避免拉慢整片、重复画面、空等或截断对白。用户另指定片长时按新目标重排。
+
+[完整三分钟分镜《最后一单》](https://raw.githubusercontent.com/zrqworkmail-cloud/Skills/main/video-generator/deepseek-video-generator/start/three-minutes.txt) 只供学习节奏。示范共 52 镜，23 句对白。完整版里用下方命令可复做这条样片，不需要语音模型。新片请另写故事并准备新对白。
+
+    python voices/dub.py assets/three-minutes.txt --recordings assets/three-voices --out job/three --render
 
 ## 先定人，再分镜
 
@@ -44,7 +62,7 @@
 
 可用 64 个单人动作，动作编号 A01 至 A64 只用于检索。分镜写场景@人物.中文动作名，如 H08@F03.举手 / 2.5 / - 或 T08@P29.翻炒 / 3.4 / -。每镜只用一个动作，仅对话时和片名不加动作后缀。互动另查互动表。职业搭配是推荐，选角要符合年代和剧情。先演关键动作再亮片名。
 
-每镜先定人物编号、地点编号、哪只手、道具接触点与起止姿势。沿用同一角色板、场景底图和上镜末帧。让视线先行，身体蓄势，手与工具同动，接触稍停再收势。用动作库逐帧检查脚底、握点、脸、服装和纸纹。若两镜姿势接不上，补反应镜或空镜，涉及交接时优先使用 2.0 的互动镜头。
+每镜先定人物编号、地点编号、哪只手、道具接触点与起止姿势。沿用同一角色板、场景底图和上镜末帧。让视线先行，身体蓄势，手与工具同动，接触稍停再收势。用动作库逐帧检查脚底、握点、脸、服装和纸纹。若两镜姿势接不上，补反应镜或空镜，涉及交接时优先使用 2.1 的互动镜头。
 
 神态与手势　点头、摇头、鞠躬、倾听、举手、捂心、擦泪、摆手、抱拳、鼓掌、指路、伸手
 生活与全身　下蹲、跳起、托箱、读信、递出信封、接电话、写字、喝水、提篮、擦桌、捧花、看表
@@ -99,13 +117,13 @@
 
 ## 本次创作任务
 
-1. 根据下方可用镜头构思三个不同的故事，综合开头吸引力、因果关系、结尾回收和实际画面选出一个。定题后直接做。无素材时采用原创虚构，在交付说明中标明。真实题材先核实，别编史料或原话。不要把示例《开学第一晚》《留灯》《沂蒙六姐妹》《零分》《第二份作业》《最后一封》《先松手的人》《后半句》换个片名交付。
-2. 默认 24 至 40 秒，中文，1280 × 720 横屏，30 fps。第一帧就进故事，前三秒提出具体疑问，第五秒前给新线索。等观众看清第一个关键动作或读完意外回答，再单独亮一次片名，建议 1.5 至 2.5 秒，音乐连贯。片名不剧透，下一镜承接悬念。中间有人物的选择与后果，结尾用可见的动作回应开场。
+1. 根据下方可用镜头构思三个不同的故事，综合开头吸引力、因果关系、结尾回收和实际画面选出一个。定题后直接做。无素材时采用原创虚构，在交付说明中标明。真实题材先核实，别编史料或原话。不要把示例《开学第一晚》《留灯》《沂蒙六姐妹》《零分》《第二份作业》《最后一封》《先松手的人》《后半句》《最后一单》换个片名交付。
+2. 默认 3 分钟（180 秒），中文，1280 × 720 横屏，30 fps。第一帧就进故事，前三秒提出具体疑问，第五秒前给新线索。等观众看清第一个关键动作或读完意外回答，再单独亮一次片名，建议 1.5 至 2.5 秒，音乐连贯。片名不剧透，下一镜承接悬念。中间有人物的选择与后果，结尾用可见的动作回应开场。
 3. 交付时先给能播放的成品，再附一句选题理由、可修改的完整分镜、实际时长、音乐和检查情况。遇到一般问题自行修正。不虚构链接、播放数据或验收结果。
 
 ## 能下载文件和运行程序
 
-下载上方 ZIP，解压后进入 paper-story-video 文件夹，先读 SKILL.md。将当次原创三列分镜存成新文件 job/story.txt。默认固定使用《沂蒙六姐妹》成片中的原版 BGM，文件为 assets/yimeng.m4a。从第 0 秒起按片长截取，片名处连续播放，不换曲、不循环、不变速。纯配乐版直接复制原曲 AAC。有声版另混原曲与对白，说话时压低背景，核对成片中的混合音轨。缺少音轨时只交付标明待配乐的样片，不能拿其他音乐代替。详细环境说明在 references/run.md。有对白时按上方配音课制作。下列命令用于纯配乐版。下面示例中的 8.5 要换成实际片名结束秒数加 1.5。用户指定其他音乐时按 SKILL.md 处理。
+下载上方 ZIP，解压后进入 paper-story-video 文件夹，先读 SKILL.md。将当次原创三列分镜存成新文件 job/story.txt。默认用《沂蒙六姐妹》同一首 BGM，从 0 秒开始，片名处不断乐。原录音 assets/yimeng.m4a 约 104 秒，保留原件。超过 104 秒至 180 秒时，脚本自动选用 assets/yimeng-180.m4a。三分钟版在约 89 秒处按乐句衔接同曲片段，保留原速和自然收尾。纯配乐版逐包核对所选 AAC。配音版另混对白，讲话时压低伴奏并核对混音。缺少音轨时只交付标明待配乐的样片，不能拿其他音乐代替。详细环境说明在 references/run.md。有对白时按上方配音课制作。下列命令用于纯配乐版。下面示例中的 8.5 要换成实际片名结束秒数加 1.5。用户指定其他音乐时按 SKILL.md 处理。
 
 ```sh
 python scripts/make_page.py job/story.txt job/story.html
@@ -174,4 +192,4 @@ python scripts/render.py --story job/story.txt --out job/final.mp4
 
 ## 文件校验
 
-安装包 SHA-256 为 `06b71f566e1f9c238da1116dd82a3e5230559934fe2e8f5b930b2a16b70eb039`。请从上方 Release 链接下载 2.0 ZIP，随包音频是《沂蒙六姐妹》成片中使用的原录音，共 4,481 个 AAC 包，约 104 秒。包中没有原视频或历史照片。
+安装包 SHA-256 为 `c9b3b83191d9739168bd3fa1802a8b42fbf7c05408aea68e0463c3eb078e41f7`。请从上方 Release 链接下载 2.1 ZIP，包内有《沂蒙六姐妹》原录音（约 104 秒）与同曲三分钟剪辑。包中没有原视频或历史照片。

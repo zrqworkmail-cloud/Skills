@@ -1,8 +1,8 @@
-[独立配音库](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v2.0/yimeng-voices-2.0.zip) · [试听](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v2.0/yimeng-voices-2.0.mp3) · [下载含人物、场景、动作、互动、表情和配音的完整 Skill](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v2.0/paper-story-video-2.0.zip)
+[独立配音库](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v2.0/yimeng-voices-2.0.zip) · [试听](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v2.0/yimeng-voices-2.0.mp3) · [下载含人物、场景、动作、互动、表情和配音的完整 Skill](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v2.1/paper-story-video-2.1.zip)
 
 # 同一个人，怎么把第二句话说得不一样
 
-沂蒙纸偶片场 2.0　·　配音实作课
+沂蒙纸偶片场 2.1　·　配音实作课
 
 先打开 配音室（包内 index.html） 或 声音数据（包内 voices.json）。这里有 60 位角色的普通话参考音和 40 条情绪表演练习。每个角色使用自己的合成参考录音，不使用真人声音模板。角色年龄、职业和音色是创作设定，例句均为原创虚构，不能作为历史人物原声或史料。
 
@@ -15,6 +15,8 @@
 5. 要读新台词，先听整段对话。给每个人写一句目标，例如“孩子想把训话录下来，怕爷爷听出他舍不得”。再选一个重读词。一次只改一个问题，先改读错的字，再修节奏和情感。
 
 ## 2　新手先跑通一条有声短片
+
+默认 3 分钟（180 秒，30 fps 共 5400 帧），含片名、对白停顿和结尾。只有用户另定时长时才改目标。《后半句》是 36 秒配音练习。完整三分钟示范用《最后一单》，见第 6 节。
 
 用完整版时，先解压并进入含有 SKILL.md 的目录。示范片 《后半句》（包内 example.txt） 的人声已经放在 demo/，不需要下载语音模型。准备 Python 3、FFmpeg、ffprobe、Playwright 和 Chrome。需要指定浏览器时可在命令末尾加 `--browser chromium` 或 `--browser msedge`。
 
@@ -126,7 +128,21 @@ Base 示例根据同一条录音和准确原文续读。固定随机种子有助
 
 ## 6　原曲、对白和交付
 
-默认仍从《沂蒙六姐妹》原曲开头开始。原件 assets/yimeng.m4a 保持不变。字幕配乐版继续按原有渲染流程逐包复制 AAC。有声版另生成 mix.m4a，自动在人说话时压低背景并逐渐恢复。最终视频复制的是混合后的 AAC 音轨。需要原音量原封不动的版本时另交纯配乐版和独立人声，不把混音称为原曲无损副本。
+### 三分钟完整示范《最后一单》
+
+摄影师的女儿拿二十块钱问爸爸能不能买他十分钟。先让观众看见信封，听到请求，10.4 秒才出片名。中段她想办法排进了爸爸的预约本。爸爸推掉临时加单时，观众以为问题已经解决。直到他走回相机后面，女儿才指出还缺一个人。最后，二十块钱回到女儿手上，由爸爸开口约她。
+
+在完整版根目录运行以下命令，无需下载语音模型。
+
+    python voices/dub.py assets/three-minutes.txt --recordings assets/three-voices --out job/three --render
+
+查看 job/three/film.mp4、story.txt 和 timing.json。应为 52 镜、23 句对白、180 秒、5400 帧。单独打开 assets/studio.html 是可编辑的配乐预演。要看随对白开合的口型，请打开上面命令生成的 job/three/preview.html。原有较短的素材练习只演示单个技巧。制作新片请另写故事和录音，不得沿用示范对白充数。
+
+默认用《沂蒙六姐妹》同一首 BGM，从 0 秒开始，片名处不断乐。原录音 assets/yimeng.m4a 约 104 秒，保留原件。超过 104 秒至 180 秒时，脚本自动选用 assets/yimeng-180.m4a。三分钟版在约 89 秒处按乐句衔接同曲片段，保留原速和自然收尾。纯配乐版逐包核对所选 AAC。配音版另混对白，讲话时压低伴奏并核对混音。
+
+如果超长，先看输出的 story.txt，核对哪些说话镜头被延长了。保住重音和句尾，给其他镜头重新分配时间，用同一批录音复做。交付前核对 timing.json 与成片，两者都要达到目标帧数。
+
+有声版另生成 mix.m4a，自动在人说话时压低背景并逐渐恢复。最终视频复制的是混合后的 AAC 音轨。需要原音量原封不动的版本时另交纯配乐版和独立人声，不把混音称为原曲无损副本。
 
 1. 戴耳机只听干声，核对错字、多音字、尾音吞字、异常空白和重复，尤其注意名字和称谓。
 2. 关画面，交错播放同一演员的三句。听起来是否一直是同一个人？换了场景也不应换音色。偏差大时回到角色参考音，重新录偏离的句子。

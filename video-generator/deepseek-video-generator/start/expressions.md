@@ -1,4 +1,4 @@
-[独立表情库](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.9/yimeng-expressions-1.9.zip) · [40 种表情总图](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.9/yimeng-expressions-1.9.jpg) · [下载含人物、场景、动作、互动、表情和配音的完整 Skill](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v2.0/paper-story-video-2.0.zip)
+[独立表情库](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.9/yimeng-expressions-1.9.zip) · [40 种表情总图](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v1.9/yimeng-expressions-1.9.jpg) · [下载含人物、场景、动作、互动、表情和配音的完整 Skill](https://github.com/zrqworkmail-cloud/Skills/releases/download/paper-story-video-v2.1/paper-story-video-2.1.zip)
 
 # 让观众看见那半秒犹豫
 
